@@ -14,16 +14,12 @@ function render(){
  filtered=PROJECTS.filter(x=>fields.every(k=>$(k).value==='Todos'||x[k]===$(k).value)&&(!q||[x.id,x.name,x.developer,x.state].some(v=>(v||'').toLowerCase().includes(q)))&&(!drill||drill.test(x)));
  const pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages);
  $('total').textContent=fmt(filtered.length);
- const cert=filtered.filter(x=>x.status==='Registered'||x.status==='Gold Standard Certified Project'||x.status==='Certificates issued').length;
- $('certified').textContent=fmt(cert);$('certifiedPct').textContent=filtered.length?Math.round(cert/filtered.length*100)+'% do recorte':'—';
- const v=filtered.filter(x=>x.registry==='Verra').length,g=filtered.filter(x=>x.registry==='Gold Standard').length,i=filtered.filter(x=>x.registry==='Isometric').length;
- $('split').textContent=v+' / '+g+' / '+i;
  $('credits').textContent=compact(filtered.reduce((a,x)=>a+(Number(x.credits)||0),0))+' tCO₂e';
- bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',8),'#d29a45',v=>x=>(x.status||'Não informado')===v);
+ bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);
  bars('categories',count('category',10),'#397f68',v=>x=>(x.category||'Não informado')===v);bars('methods',count('method',10),'#8d6d38',v=>x=>(x.method||'Não informado')===v);bars('developers',count('developer',10),'#55766b',v=>x=>(x.developer||'Não informado')===v);
  bars('states',count('state',12),'#1f7a59',v=>x=>(x.state||'Não informado')===v);
  const stateOk=filtered.filter(x=>(x.idesamState||x.state)&&(x.idesamState||x.state)!=='Não informado').length,methodOk=filtered.filter(x=>x.method).length,creditOk=filtered.filter(x=>Number(x.credits)>0).length,developerOk=filtered.filter(x=>x.developer).length,sourceOk=filtered.filter(x=>x.locationSource).length,municipalityOk=filtered.filter(x=>x.municipality).length,verifiedLocation=filtered.filter(x=>x.locationSource==='Idesam'&&x.locationVerification!=='Sem verificação').length;
- quality('quality',[['Com estado informado',stateOk],['Com metodologia',methodOk],['Com estimativa anual',creditOk],['Com desenvolvedor',developerOk]]);
+ quality('quality',[['Com metodologia',methodOk],['Com estimativa anual',creditOk],['Com desenvolvedor',developerOk]]);
  quality('locationQuality',[['Com estado informado',stateOk],['Com município identificado',municipalityOk],['Com fonte territorial complementar',sourceOk],['Com referência territorial verificada',verifiedLocation]]);
  $('results').textContent=fmt(filtered.length)+' resultados';$('drillChip').hidden=!drill;$('drillChip').innerHTML=drill?'Recorte do gráfico: <strong>'+esc(drill.label)+'</strong><button id="removeDrill">Remover ×</button>':'';if(drill)$('removeDrill').onclick=()=>{drill=null;page=1;render()};
  $('body').innerHTML=filtered.slice((page-1)*15,page*15).map((x,n)=>'<tr data-i="'+((page-1)*15+n)+'"><td class="id">'+esc(x.id)+'<small>'+esc(x.registry)+'</small></td><td><strong>'+esc(x.name||'Nome não informado')+'</strong><small>'+esc(x.developer||'Desenvolvedor não informado')+'</small></td><td>'+esc(x.idesamState||x.state||'Não informado')+'<small>'+esc(x.municipality||'Município não informado')+'</small></td><td><span class="tag">'+esc(x.category)+'</span></td><td>'+esc(x.method||'—')+'</td><td><span class="status '+((x.status==='Registered'||x.status==='Gold Standard Certified Project'||x.status==='Certificates issued')?'ok':'')+'">'+esc(x.status)+'</span></td></tr>').join('');
