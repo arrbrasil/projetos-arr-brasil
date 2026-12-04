@@ -577,7 +577,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "registryAreaHa": "1.620",
+    "registryInstanceDetails": "2 instâncias listadas pela Verra: PAI-001 — Eunápolis, Bahia (345 ha); PAI-002 — Potiraguá, Bahia (1.278 ha).",
+    "registryInstanceNote": "A página pública ainda descreve as duas instâncias, mas lista um documento de 30/10/2026 com título indicando intenção de remoção de instância. A efetivação não está clara no resumo público; tratar a contagem como 2 listadas, pendente de confirmação.",
+    "registryReviewDate": "2026-12-04"
   },
   {
     "id": "5578",
