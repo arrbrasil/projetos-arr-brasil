@@ -1,4 +1,4 @@
-let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,BASE_LAYER=null,ACTIVE_PROJECT_ID='';
+let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,BASE_LAYER=null,BIOMES_LAYER=null,MAP_BASELAYERS={},ACTIVE_PROJECT_ID='';
 const DETAIL_CACHE=new Map();
 const MAP_PROJECTS=()=>PROJECTS;
 function mapEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -56,16 +56,23 @@ function setupMapControls(){
  select.onchange=()=>select.value&&selectMapProject(select.value,true);document.getElementById('mapClearSelection').onclick=()=>clearMapSelection(true);
  document.getElementById('layerConfirmed').onchange=e=>{e.target.checked?CONFIRMED_MARKERS.addTo(ARR_MAP):ARR_MAP.removeLayer(CONFIRMED_MARKERS);const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(SELECTED_LAYER&&featureClass(point)==='confirmed')(e.target.checked?SELECTED_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(SELECTED_LAYER))};
  document.getElementById('layerOther').onchange=e=>{e.target.checked?OTHER_MARKERS.addTo(ARR_MAP):ARR_MAP.removeLayer(OTHER_MARKERS);const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(SELECTED_LAYER&&featureClass(point)==='other')(e.target.checked?SELECTED_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(SELECTED_LAYER))};
- document.getElementById('layerBasemap').onchange=e=>e.target.checked?BASE_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(BASE_LAYER);
+ const basemap=document.getElementById('mapBasemap');basemap.onchange=()=>{if(BASE_LAYER)ARR_MAP.removeLayer(BASE_LAYER);BASE_LAYER=MAP_BASELAYERS[basemap.value]||MAP_BASELAYERS.street;BASE_LAYER.addTo(ARR_MAP)};
+ document.getElementById('layerBiomes').onchange=e=>e.target.checked?BIOMES_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(BIOMES_LAYER);
  document.getElementById('brazilMap').addEventListener('click',event=>{const btn=event.target.closest('[data-project-detail]');if(btn){const p=projectById(btn.dataset.projectDetail);if(p)detail(p)}});
 }
 function refreshVisibleMap(){if(!ARR_MAP)return;setTimeout(()=>{ARR_MAP.invalidateSize(true);if(!ACTIVE_PROJECT_ID)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15],animate:false})},80)}
 async function initMap(){
  if(typeof L==='undefined'){setMapStatus('Não foi possível carregar o componente do mapa.','error');return}
  ARR_MAP=L.map('brazilMap',{zoomControl:true,preferCanvas:true,minZoom:3,maxZoom:19,worldCopyJump:false});
- BASE_LAYER=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'© OpenStreetMap contributors'}).addTo(ARR_MAP);
+ MAP_BASELAYERS={
+  street:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'© OpenStreetMap contributors'}),
+  relief:L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:13,updateWhenIdle:true,keepBuffer:2,attribution:'Relevo: Esri, USGS'}),
+  imagery:L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'Imagem: Esri, Vantor, Earthstar Geographics, GIS User Community'})
+ };
+ BASE_LAYER=MAP_BASELAYERS.street.addTo(ARR_MAP);
+ BIOMES_LAYER=L.tileLayer.wms('https://geopr.iat.pr.gov.br/server/rest/services/00_PUBLICACOES/br_bioma_250/MapServer/WMSServer',{layers:'0',format:'image/png',transparent:true,version:'1.1.1',opacity:.42,updateWhenIdle:true,keepBuffer:2,attribution:'Biomas: IBGE · serviço cartográfico IAT/PR'});
  CONFIRMED_MARKERS=L.layerGroup().addTo(ARR_MAP);OTHER_MARKERS=L.layerGroup().addTo(ARR_MAP);ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15]});
  try{OVERVIEW_DATA=await fetchJson('project-spatial-points.geo.json?v=25');setupMapControls();rebuildOverview(PROJECTS)}catch(_error){setMapStatus('Não foi possível carregar os pontos dos projetos.','error')}
- const locationTab=document.querySelector('[data-tab="localizacao"]');if(locationTab)locationTab.addEventListener('click',refreshVisibleMap);
+ window.addEventListener('resize',refreshVisibleMap);
 }
 window.updateMap=rows=>rebuildOverview(rows);window.refreshArrMap=refreshVisibleMap;window.addEventListener('DOMContentLoaded',initMap);
