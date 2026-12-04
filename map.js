@@ -70,7 +70,7 @@ async function initMap(){
   imagery:L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'Imagem: Esri, Vantor, Earthstar Geographics, GIS User Community'})
  };
  BASE_LAYER=MAP_BASELAYERS.street.addTo(ARR_MAP);
- BIOMES_LAYER=L.tileLayer.wms('https://geopr.iat.pr.gov.br/server/rest/services/00_PUBLICACOES/br_bioma_250/MapServer/WMSServer',{layers:'0',format:'image/png',transparent:true,version:'1.1.1',opacity:.42,updateWhenIdle:true,keepBuffer:2,attribution:'Biomas: IBGE · serviço cartográfico IAT/PR'});
+ BIOMES_LAYER=L.tileLayer.wms('https://geopr.iat.pr.gov.br/server/services/00_PUBLICACOES/br_bioma_250/MapServer/WMSServer',{layers:'0',format:'image/png',transparent:true,version:'1.1.1',opacity:.42,updateWhenIdle:true,keepBuffer:2,attribution:'Biomas: IBGE · serviço cartográfico IAT/PR'});
  CONFIRMED_MARKERS=L.layerGroup().addTo(ARR_MAP);OTHER_MARKERS=L.layerGroup().addTo(ARR_MAP);ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15]});
  try{OVERVIEW_DATA=await fetchJson('project-spatial-points.geo.json?v=25');setupMapControls();rebuildOverview(PROJECTS)}catch(_error){setMapStatus('Não foi possível carregar os pontos dos projetos.','error')}
  window.addEventListener('resize',refreshVisibleMap);
