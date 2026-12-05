@@ -14,6 +14,7 @@ function render(){
  const pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages);
  $('total').textContent=fmt(filtered.length);
  $('credits').textContent=compact(filtered.reduce((a,x)=>a+(Number(x.credits)||0),0))+' tCO₂e';
+ const activeCount=fields.filter(id=>$(id).value!=='Todos').length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} filtro(s) ativo(s) · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;
  bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',20),'#d29a45',v=>x=>(x.status||'Não informado')===v);
  bars('categories',count('category',10),'#397f68',v=>x=>(x.category||'Não informado')===v);bars('methods',count('method',10),'#8d6d38',v=>x=>(x.method||'Não informado')===v);bars('developers',count('developer',10),'#55766b',v=>x=>(x.developer||'Não informado')===v);
  bars('states',count('state',12),'#1f7a59',v=>x=>(x.state||'Não informado')===v);
@@ -25,7 +26,18 @@ function render(){
  $('page').textContent='Página '+page+' de '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;
  document.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>detail(filtered[+tr.dataset.i]));if(window.updateMap)window.updateMap(filtered);
 }
-function detail(x){$('detailTag').textContent=x.registry+' · PROJETO '+x.id;$('detailTitle').textContent=x.name||'Nome não informado';$('detailGrid').className='detailGrid';$('detailGrid').innerHTML=[['Situação',x.status],['Estado',x.idesamState||x.state],['Município(s)',x.municipality],['Local/propriedade',x.siteName],['Precisão da localização',x.locationLevel],['Fonte territorial',x.locationSource],['Desenvolvedor',x.developer],['Atividade',x.category],['Metodologia',x.method],['Área do projeto (ha, Idesam)',x.projectAreaHa],['Área indicada no registro Verra (ha)',x.registryAreaHa],['Instâncias documentadas no registro Verra',x.registryInstanceDetails],['Nota de conferência das instâncias',x.registryInstanceNote],['Área do território/propriedade (ha, Idesam)',x.territoryAreaHa],['Categoria fundiária (Idesam)',x.landCategory],['Tamanho da área privada (Idesam)',x.privateSize],['Verificação territorial (Idesam)',x.locationVerification],['Créditos anuais estimados',x.credits],['Certificados emitidos',x.issued],['Remoções projetadas',x.projected],['Área elegível',x.area]].filter(x=>x[1]).map(x=>'<div><span>'+x[0]+'</span><p>'+esc(x[1])+'</p></div>').join('');$('detailLink').href=x.url;$('detail').showModal()}
+function detail(x){
+ $('detailTag').textContent=x.registry+' · PROJETO '+x.id;
+ $('detailTitle').textContent=x.name||'Nome não informado';
+ $('detailGrid').className='detailGrid';
+ const rows=[['Situação',x.status],['Estado',x.idesamState||x.state],['Município(s)',x.municipality],['Local/propriedade',x.siteName],['Precisão da localização',x.locationLevel],['Fonte territorial',x.locationSource],['Desenvolvedor',x.developer],['Atividade',x.category],['Metodologia',x.method],['Área do projeto (ha, Idesam)',x.projectAreaHa],['Área indicada no registro Verra (ha)',x.registryAreaHa],['Instâncias documentadas no registro Verra',x.registryInstanceDetails],['Nota de conferência das instâncias',x.registryInstanceNote],['Área do território/propriedade (ha, Idesam)',x.territoryAreaHa],['Categoria fundiária (Idesam)',x.landCategory],['Tamanho da área privada (Idesam)',x.privateSize],['Verificação territorial (Idesam)',x.locationVerification],['Créditos anuais estimados',x.credits],['Certificados emitidos',x.issued],['Remoções projetadas',x.projected],['Área elegível',x.area]].filter(row=>row[1]);
+ const primaryLabels=new Set(['Situação','Estado','Município(s)','Desenvolvedor','Atividade','Metodologia','Área do projeto (ha, Idesam)','Área indicada no registro Verra (ha)','Créditos anuais estimados','Certificados emitidos','Remoções projetadas']);
+ const card=row=>'<div><span>'+esc(row[0])+'</span><p>'+esc(row[1])+'</p></div>';
+ const primary=rows.filter(row=>primaryLabels.has(row[0]));
+ const extra=rows.filter(row=>!primaryLabels.has(row[0]));
+ $('detailGrid').innerHTML=primary.map(card).join('')+(extra.length?'<details class="detailMore"><summary>Outras informações do projeto</summary><div class="detailGrid detailExtra">'+extra.map(card).join('')+'</div></details>':'');
+ $('detailLink').href=x.url;$('detail').showModal()
+}
 options('registry','registry');options('status','status');options('category','category');options('method','method');options('state','state');
 [...fields,'q'].forEach(id=>$(id).oninput=()=>{page=1;render()});
 $('clear').onclick=()=>{fields.forEach(x=>$(x).value='Todos');$('q').value='';drill=null;page=1;render()};
