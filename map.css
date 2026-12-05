@@ -48,3 +48,5 @@ dialog#detail::backdrop{background:#0a211977}
 .detailExtra{padding-bottom:8px}
 #detailLink{position:sticky;bottom:0;display:block;margin:12px 0 0;text-align:center;box-shadow:0 -8px 15px #fff}
 @media(max-width:560px){dialog#detail[open]{width:100vw;padding:21px 18px 14px}#detailGrid{grid-template-columns:1fr}.mapLegend{font-size:12px}}
+
+.leaflet-top.leaflet-left{left:auto;right:12px;top:12px}
