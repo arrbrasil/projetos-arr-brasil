@@ -8,23 +8,22 @@
 </head>
 <body><main>
 <header class="siteHeader"><div class="brand"><b>BRASIL · ARR · REGISTROS DE CARBONO</b><h1>Projetos ARR no Brasil</h1><p>Explore registros, localização e características dos projetos de restauração florestal.</p></div><div class="headerStats"><div><span>Projetos no recorte</span><strong id="total">—</strong></div><div><span>Créditos anuais estimados</span><strong id="credits">—</strong></div></div></header>
-<section class="filters" aria-label="Filtros dos projetos"><label class="search">Buscar projeto<input id="q" placeholder="ID, nome, desenvolvedor ou estado"></label><label>Padrão<select id="registry"></select></label><label>Situação<select id="status"></select></label><label>Atividade<select id="category"></select></label><label>Metodologia<select id="method"></select></label><label>Estado<select id="state"></select></label><button id="clear">Limpar filtros</button></section>
-<div id="drillChip" class="drillChip" hidden></div>
 <nav class="pageNav" aria-label="Navegação da página"><a href="#mapa">Mapa</a><a href="#panorama">Panorama</a><a href="#metodologias">Metodologias</a><a href="#projetos">Projetos</a></nav>
+<details class="filterPanel"><summary><span>Filtros dos projetos</span><small id="filterSummary">66 projetos · sem filtros aplicados</small></summary><section class="filters" aria-label="Filtros dos projetos"><label class="search">Buscar projeto<input id="q" placeholder="ID, nome, desenvolvedor ou estado"></label><label>Padrão<select id="registry"></select></label><label>Situação<select id="status"></select></label><label>Atividade<select id="category"></select></label><label>Metodologia<select id="method"></select></label><label>Estado<select id="state"></select></label><button id="clear">Limpar filtros</button></section></details>
+<div id="drillChip" class="drillChip" hidden></div>
 <p class="clickHint">Os filtros atualizam o mapa, os gráficos e a lista. Clique em um ponto, limite ou barra para explorar os projetos relacionados.</p>
 <section id="mapa" class="pageSection locationSection">
   <article class="panel mapPanel"><div class="panelTitle mapHeading"><div><b>EXPLORAÇÃO TERRITORIAL</b><h2>Mapa dos projetos ARR</h2><p>Selecione um projeto ou explore as camadas de referência.</p></div><small id="mapStatusTop">Brasil</small></div>
-    <div class="mapWorkspace"><aside class="mapSidebar">
+    <div class="mapWorkspace"><div class="mapCanvas"><div id="brazilMap" class="brazilMap" aria-label="Mapa interativo dos projetos ARR no Brasil"></div><details class="mapTools"><summary><span>Controles do mapa</span><small>Projeto · fundo · camadas</small></summary><aside class="mapSidebar">
       <label>Projeto com geometria disponível<select id="mapProjectSearch"><option>Carregando projetos…</option></select></label>
       <button id="mapClearSelection" type="button">Voltar à visão do Brasil</button>
-      <div class="mapControlGroup"><b>MAPA DE FUNDO</b><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
-      <div class="mapControlGroup"><b>CAMADAS</b><div class="layerList">
+      <div class="mapControlGroup"><b>MAPA BASE</b><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
+      <div class="mapControlGroup"><b>CAMADAS TEMÁTICAS</b><div class="layerList">
         <label><input id="layerBiomes" type="checkbox"> Biomas do Brasil (IBGE)</label>
         <label><input id="layerConfirmed" type="checkbox" checked> Limites de projeto confirmados</label>
         <label><input id="layerOther" type="checkbox" checked> Outras geometrias da Verra</label>
       </div></div>
-      <p class="mapHelp">Na visão nacional, os marcadores representam a localização dos registros. Ao selecionar um projeto, a plataforma tenta carregar sua geometria individual. Limites confirmados e outras geometrias são identificados separadamente.</p>
-    </aside><div class="mapCanvas"><div id="brazilMap" class="brazilMap" aria-label="Mapa interativo dos projetos ARR no Brasil"></div><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
+      <p class="mapHelp">Na visão nacional, os marcadores representam a localização dos registros. Ao selecionar um projeto, a plataforma tenta carregar sua geometria individual. Limites confirmados e outras geometrias são identificados separadamente.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
     <div class="mapLegend"><span><i class="legendPoint confirmedPoint"></i> Limite confirmado</span><span><i class="legendPoint otherPoint"></i> Outra geometria Verra</span><span class="mapSource">Fundos: OpenStreetMap / Esri · Biomas: IBGE / SGB · imagens variam por área</span></div>
   </article>
 </section>
