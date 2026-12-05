@@ -18,3 +18,33 @@
 .mapNotice{padding:17px 20px}
 @media(max-width:820px){.mapWorkspace{display:flex;flex-direction:column;height:auto;min-height:0}.mapSidebar{border-right:0;border-bottom:1px solid #dce7e1;overflow:visible}.mapCanvas{height:58vh;min-height:440px}.layerList{grid-template-columns:1fr 1fr}.mapSource{margin-left:0}}
 @media(max-width:520px){.mapSidebar{padding:14px}.layerList{grid-template-columns:1fr}.mapCanvas{height:54vh;min-height:390px}.mapLegend{justify-content:flex-start}.mapSource{flex-basis:100%}}
+
+/* Map-forward workspace with on-demand controls */
+.mapWorkspace{height:clamp(600px,74vh,900px);min-height:600px;display:block;border:0;background:#eaf0ed}
+.mapCanvas{height:100%;min-height:0;overflow:hidden;border:1px solid #dce7e1}
+.brazilMap{z-index:1}
+.mapTools{position:absolute;z-index:900;top:14px;left:14px;width:min(340px,calc(100% - 28px));max-height:calc(100% - 28px)}
+.mapTools>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:11px 13px;background:#fff;color:#15332a;border:1px solid #d5e0da;box-shadow:0 3px 14px #15332a24;font-weight:700}
+.mapTools>summary::-webkit-details-marker{display:none}
+.mapTools>summary:before{content:"+";display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid #dce5e0;border-radius:50%;color:#1f7a59;font-size:18px;line-height:1}
+.mapTools[open]>summary:before{content:"−"}
+.mapTools>summary small{font-size:11px;font-weight:400;color:#65746e;text-align:right}
+.mapTools .mapSidebar{max-height:calc(74vh - 94px);overflow:auto;border:1px solid #d5e0da;border-top:0;background:#fff;box-shadow:0 6px 18px #15332a20;padding:15px}
+.mapTools .mapSidebar label{font-size:13px}
+.mapTools .mapHelp{font-size:12px}
+.mapLegend{padding:10px 2px 0}
+@media(max-width:820px){.mapWorkspace{height:68vh;min-height:500px;display:block}.mapCanvas{height:100%;min-height:0}.mapTools{top:10px;left:10px}.mapTools .mapSidebar{max-height:calc(68vh - 86px)}}
+@media(max-width:520px){.mapWorkspace{height:66vh;min-height:460px}.mapTools .mapSidebar{max-height:calc(66vh - 86px)}}
+dialog#detail[open]{position:fixed;inset:0 0 0 auto;margin:0;width:min(510px,96vw);height:100dvh;max-height:none;padding:25px 25px 18px;overflow:auto;box-shadow:-12px 0 36px #0a211933}
+dialog#detail::backdrop{background:#0a211977}
+#detailTag{display:block;padding-right:42px;color:var(--green);font-size:12px;font-weight:700;letter-spacing:.04em}
+#detailTitle{font:26px Georgia,serif;line-height:1.2;margin:12px 42px 18px 0}
+#detailGrid{grid-template-columns:1fr 1fr;gap:0 18px}
+#detailGrid>div{padding:12px 0;border-top:1px solid var(--line)}
+#detailGrid>div p{font-size:14px;line-height:1.45;margin:5px 0 0;overflow-wrap:anywhere}
+#detailGrid>div span{font-size:11px;letter-spacing:.04em}
+#detailGrid .detailMore{grid-column:1/-1;margin-top:8px;border-top:1px solid var(--line)}
+.detailMore>summary{padding:12px 0;cursor:pointer;color:var(--green);font-weight:700}
+.detailExtra{padding-bottom:8px}
+#detailLink{position:sticky;bottom:0;display:block;margin:12px 0 0;text-align:center;box-shadow:0 -8px 15px #fff}
+@media(max-width:560px){dialog#detail[open]{width:100vw;padding:21px 18px 14px}#detailGrid{grid-template-columns:1fr}.mapLegend{font-size:12px}}
