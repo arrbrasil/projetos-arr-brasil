@@ -44,11 +44,11 @@ main{width:100%;max-width:1600px}
 
 /* Map-first compact controls */
 .filterPanel{margin:12px 0 8px;border:1px solid var(--line);background:#fff}
-.filterPanel>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 15px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+.filterPanel>summary{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 15px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
 .filterPanel>summary::-webkit-details-marker{display:none}
 .filterPanel>summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;color:var(--green);font-size:18px;line-height:1}
 .filterPanel[open]>summary:before{content:"−"}
-.filterPanel>summary small{font-size:12px;font-weight:400;color:var(--muted)}
+.filterPanel>summary small{font-size:12px;font-weight:400;color:var(--muted);margin-left:auto}
 .filterPanel .filters{padding:3px 14px 14px}
 .pageNav{justify-content:flex-start;padding:8px 0 2px}
 .clickHint{margin:5px 0 10px;color:var(--muted);font-size:13px}
