@@ -1,12 +1,43 @@
 const $=x=>document.getElementById(x),fmt=n=>new Intl.NumberFormat('pt-BR').format(n),compact=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n);
 let page=1,filtered=[],drill=null;const fields=['registry','status','category','method','state'];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function options(id,key){$(id).innerHTML='<option>Todos</option>'+[...new Set(PROJECTS.map(x=>x[key]).filter(Boolean))].sort().map(x=>'<option>'+esc(x)+'</option>').join('')}
+const STATUS_PT={
+ 'Pipeline listing (under development) approved':'Listagem em desenvolvimento aprovada',
+ 'Inactive':'Inativo',
+ 'Withdrawn':'Retirado do registro',
+ 'Under validation (Public comment period closed)':'Em validação (consulta pública encerrada)',
+ 'Registered':'Registrado',
+ 'Pipeline listing requested (under development)':'Listagem em desenvolvimento solicitada',
+ 'On Hold - see notification letter':'Suspenso (consulte a carta de notificação)',
+ 'Rejected by Administrator':'Rejeitado pela administração',
+ 'Registration requested':'Registro solicitado',
+ 'Verification approval requested':'Aprovação da verificação solicitada',
+ 'Gold Standard Certified Design':'Design certificado pelo Gold Standard',
+ 'Certificates issued':'Créditos emitidos',
+ 'Under validation':'Em validação'
+};
+const CATEGORY_PT={'ARR,REDD':'ARR + REDD','ARR,IFM':'ARR + IFM','ALM,ARR':'ALM + ARR','A/R':'A/R (florestamento/reflorestamento)','Reforestation':'Reflorestamento','Ecological Restoration':'Restauração ecológica'};
+const STATE_PT={'Atlantic Forest and Cerrado':'Mata Atlântica e Cerrado','Bahia State':'Bahia','Goias':'Goiás','MATO GROSSO DO SUL':'Mato Grosso do Sul','Minas Gerais, São Paulo and Pará States':'Minas Gerais, São Paulo e Pará','Multiple States within Amazon Forest Biome':'Múltiplos estados do bioma Amazônia','Multiple States within Atlantic Forest Biome':'Múltiplos estados do bioma Mata Atlântica','Para':'Pará','Paraná and Santa Catarina':'Paraná e Santa Catarina','Paraná, Santa Catarina':'Paraná e Santa Catarina','Pará, Mato Grosso, Rondônia and Bahia':'Pará, Mato Grosso, Rondônia e Bahia','Rio de Janeiro and São Paulo':'Rio de Janeiro e São Paulo','Rio de Janiero':'Rio de Janeiro','State of Mato Grosso':'Mato Grosso','State of Rondônia':'Rondônia','São Paulo State':'São Paulo','São Paulo and Minas Gerais':'São Paulo e Minas Gerais','São Paulo, Rio de Janeiro and Minas Gerais':'São Paulo, Rio de Janeiro e Minas Gerais','Mato Grosso and Mato Grosso do Sul':'Mato Grosso e Mato Grosso do Sul','Bahia / Espírito Santo':'Bahia / Espírito Santo'};
+function display(key,value){
+ if(value==null||value==='')return value??'';
+ const raw=String(value);
+ if(key==='status')return STATUS_PT[raw]||raw;
+ if(key==='category')return CATEGORY_PT[raw]||raw;
+ if(key==='state')return STATE_PT[raw]||raw;
+ if(key==='method'){
+  if(raw==='Reforestation')return'Reflorestamento';
+  if(raw==='Reforestation v1.2')return'Reflorestamento v1.2';
+  return raw.replace('Methodology Under Development','Metodologia em desenvolvimento').replace(/\(Version NA\)/g,'(versão não informada)').replace(/\(Version (\d+(?:\.\d+)*)\)/g,'(versão $1)');
+ }
+ return raw;
+}
+window.arrDisplay=display;
+function options(id,key){$(id).innerHTML='<option value="Todos">Todos</option>'+[...new Set(PROJECTS.map(x=>x[key]).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(display(key,x))+'</option>').join('')}
 function count(key,n=10){const o={};filtered.forEach(x=>{const k=x[key]||'Não informado';o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function groupName(status){const s=(status||'').toLowerCase();if(s==='registered'||s.includes('certified project')||s.includes('certificates issued'))return'Registrado, certificado ou emitido';if(s.includes('withdraw')||s.includes('reject')||s.includes('inactive')||s.includes('on hold')||s.includes('denied'))return'Interrompido ou não aprovado';if(s.includes('validation')||s.includes('approval requested')||s.includes('registration requested')||s.includes('certified design'))return'Em validação ou aprovação';if(s.includes('pipeline')||s==='listed')return'Em desenvolvimento';return'Outras situações'}
 function grouped(){const o={};filtered.forEach(x=>{const g=groupName(x.status);o[g]=(o[g]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
 function applyDrill(label,test){drill={label,test};page=1;render();document.getElementById('projetos').scrollIntoView({behavior:'smooth',block:'start'})}
-function bars(id,data,color='#1f7a59',makeTest=null){const max=Math.max(...data.map(x=>x[1]),1);$(id).innerHTML=data.map((x,n)=>'<button class="bar chartButton" data-n="'+n+'" title="Ver projetos deste grupo"><div class="barMeta"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><b>'+fmt(x[1])+'</b></div><div class="track"><i style="width:'+(x[1]/max*100)+'%;background:'+color+'"></i></div></button>').join('')||'<p class="empty">Nenhum dado no recorte.</p>';if(makeTest)$(id).querySelectorAll('.chartButton').forEach(b=>b.onclick=()=>{const label=data[+b.dataset.n][0];applyDrill(label,makeTest(label))})}
+function bars(id,data,color='#1f7a59',makeTest=null,formatLabel=value=>value){const max=Math.max(...data.map(x=>x[1]),1);$(id).innerHTML=data.map((x,n)=>{const shown=formatLabel(x[0]);return'<button class="bar chartButton" data-n="'+n+'" title="Ver projetos deste grupo"><div class="barMeta"><span title="'+esc(shown)+'">'+esc(shown)+'</span><b>'+fmt(x[1])+'</b></div><div class="track"><i style="width:'+(x[1]/max*100)+'%;background:'+color+'"></i></div></button>'}).join('')||'<p class="empty">Nenhum dado no recorte.</p>';if(makeTest)$(id).querySelectorAll('.chartButton').forEach(b=>b.onclick=()=>{const raw=data[+b.dataset.n][0];applyDrill(formatLabel(raw),makeTest(raw))})}
 function quality(id,items){$(id).innerHTML='<div class="qualityGrid">'+items.map(x=>'<article><strong>'+fmt(x[1])+'</strong><span>'+esc(x[0])+'</span><small>'+Math.round(x[1]/Math.max(filtered.length,1)*100)+'% do recorte</small></article>').join('')+'</div>'}
 function render(){
  const q=$('q').value.toLowerCase().trim();
@@ -14,15 +45,15 @@ function render(){
  const pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages);
  $('total').textContent=fmt(filtered.length);
  $('credits').textContent=compact(filtered.reduce((a,x)=>a+(Number(x.credits)||0),0))+' tCO₂e';
- const activeCount=fields.filter(id=>$(id).value!=='Todos').length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} filtro(s) ativo(s) · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;
- bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',20),'#d29a45',v=>x=>(x.status||'Não informado')===v);
- bars('categories',count('category',10),'#397f68',v=>x=>(x.category||'Não informado')===v);bars('methods',count('method',10),'#8d6d38',v=>x=>(x.method||'Não informado')===v);bars('developers',count('developer',10),'#55766b',v=>x=>(x.developer||'Não informado')===v);
- bars('states',count('state',12),'#1f7a59',v=>x=>(x.state||'Não informado')===v);
+ const activeCount=fields.filter(id=>$(id).value!=='Todos').length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} ${activeCount===1?'filtro ativo':'filtros ativos'} · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;
+ bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',20),'#d29a45',v=>x=>(x.status||'Não informado')===v,v=>display('status',v));
+ bars('categories',count('category',10),'#397f68',v=>x=>(x.category||'Não informado')===v,v=>display('category',v));bars('methods',count('method',10),'#8d6d38',v=>x=>(x.method||'Não informado')===v,v=>display('method',v));bars('developers',count('developer',10),'#55766b',v=>x=>(x.developer||'Não informado')===v);
+ bars('states',count('state',12),'#1f7a59',v=>x=>(x.state||'Não informado')===v,v=>display('state',v));
  const stateOk=filtered.filter(x=>(x.idesamState||x.state)&&(x.idesamState||x.state)!=='Não informado').length,methodOk=filtered.filter(x=>x.method).length,creditOk=filtered.filter(x=>Number(x.credits)>0).length,developerOk=filtered.filter(x=>x.developer).length,sourceOk=filtered.filter(x=>x.locationSource).length,municipalityOk=filtered.filter(x=>x.municipality).length,verifiedLocation=filtered.filter(x=>x.locationSource==='Idesam'&&x.locationVerification!=='Sem verificação').length;
  quality('quality',[['Com metodologia',methodOk],['Com estimativa anual',creditOk],['Com desenvolvedor',developerOk]]);
  quality('locationQuality',[['Com estado informado',stateOk],['Com município identificado',municipalityOk],['Com fonte territorial complementar',sourceOk],['Com referência territorial verificada',verifiedLocation]]);
- $('results').textContent=fmt(filtered.length)+' resultados';$('drillChip').hidden=!drill;$('drillChip').innerHTML=drill?'Recorte do gráfico: <strong>'+esc(drill.label)+'</strong><button id="removeDrill">Remover ×</button>':'';if(drill)$('removeDrill').onclick=()=>{drill=null;page=1;render()};
- $('body').innerHTML=filtered.slice((page-1)*15,page*15).map((x,n)=>'<tr data-i="'+((page-1)*15+n)+'"><td class="id">'+esc(x.id)+'<small>'+esc(x.registry)+'</small></td><td><strong>'+esc(x.name||'Nome não informado')+'</strong><small>'+esc(x.developer||'Desenvolvedor não informado')+'</small></td><td>'+esc(x.idesamState||x.state||'Não informado')+'<small>'+esc(x.municipality||'Município não informado')+'</small></td><td><span class="tag">'+esc(x.category)+'</span></td><td>'+esc(x.method||'—')+'</td><td><span class="status '+((x.status==='Registered'||x.status==='Gold Standard Certified Project'||x.status==='Certificates issued')?'ok':'')+'">'+esc(x.status)+'</span></td></tr>').join('');
+ $('results').textContent=fmt(filtered.length)+(filtered.length===1?' resultado':' resultados');$('drillChip').hidden=!drill;$('drillChip').innerHTML=drill?'Recorte do gráfico: <strong>'+esc(drill.label)+'</strong><button id="removeDrill">Remover ×</button>':'';if(drill)$('removeDrill').onclick=()=>{drill=null;page=1;render()};
+ $('body').innerHTML=filtered.slice((page-1)*15,page*15).map((x,n)=>'<tr data-i="'+((page-1)*15+n)+'"><td class="id">'+esc(x.id)+'<small>'+esc(x.registry)+'</small></td><td><strong>'+esc(x.name||'Nome não informado')+'</strong><small>'+esc(x.developer||'Desenvolvedor não informado')+'</small></td><td>'+esc(display('state',x.idesamState||x.state||'Não informado'))+'<small>'+esc(x.municipality||'Município não informado')+'</small></td><td><span class="tag">'+esc(display('category',x.category))+'</span></td><td>'+esc(display('method',x.method||'—'))+'</td><td><span class="status '+((x.status==='Registered'||x.status==='Gold Standard Certified Project'||x.status==='Certificates issued')?'ok':'')+'">'+esc(display('status',x.status))+'</span></td></tr>').join('');
  $('page').textContent='Página '+page+' de '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;
  document.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>detail(filtered[+tr.dataset.i]));if(window.updateMap)window.updateMap(filtered);
 }
@@ -30,7 +61,7 @@ function detail(x){
  $('detailTag').textContent=x.registry+' · PROJETO '+x.id;
  $('detailTitle').textContent=x.name||'Nome não informado';
  $('detailGrid').className='detailGrid';
- const rows=[['Situação',x.status],['Estado',x.idesamState||x.state],['Município(s)',x.municipality],['Local/propriedade',x.siteName],['Precisão da localização',x.locationLevel],['Fonte territorial',x.locationSource],['Desenvolvedor',x.developer],['Atividade',x.category],['Metodologia',x.method],['Área do projeto (ha, Idesam)',x.projectAreaHa],['Área indicada no registro Verra (ha)',x.registryAreaHa],['Instâncias documentadas no registro Verra',x.registryInstanceDetails],['Nota de conferência das instâncias',x.registryInstanceNote],['Área do território/propriedade (ha, Idesam)',x.territoryAreaHa],['Categoria fundiária (Idesam)',x.landCategory],['Tamanho da área privada (Idesam)',x.privateSize],['Verificação territorial (Idesam)',x.locationVerification],['Créditos anuais estimados',x.credits],['Certificados emitidos',x.issued],['Remoções projetadas',x.projected],['Área elegível',x.area]].filter(row=>row[1]);
+ const rows=[['Situação',display('status',x.status)],['Estado',display('state',x.idesamState||x.state)],['Município(s)',x.municipality],['Local/propriedade',x.siteName],['Precisão da localização',x.locationLevel],['Fonte territorial',x.locationSource],['Desenvolvedor',x.developer],['Atividade',display('category',x.category)],['Metodologia',display('method',x.method)],['Área do projeto (ha, Idesam)',x.projectAreaHa],['Área indicada no registro Verra (ha)',x.registryAreaHa],['Instâncias documentadas no registro Verra',x.registryInstanceDetails],['Nota de conferência das instâncias',x.registryInstanceNote],['Área do território/propriedade (ha, Idesam)',x.territoryAreaHa],['Categoria fundiária (Idesam)',x.landCategory],['Tamanho da área privada (Idesam)',x.privateSize],['Verificação territorial (Idesam)',x.locationVerification],['Créditos anuais estimados',x.credits],['Certificados emitidos',x.issued],['Remoções projetadas',x.projected],['Área elegível',x.area]].filter(row=>row[1]);
  const primaryLabels=new Set(['Situação','Estado','Município(s)','Desenvolvedor','Atividade','Metodologia','Área do projeto (ha, Idesam)','Área indicada no registro Verra (ha)','Créditos anuais estimados','Certificados emitidos','Remoções projetadas']);
  const card=row=>'<div><span>'+esc(row[0])+'</span><p>'+esc(row[1])+'</p></div>';
  const primary=rows.filter(row=>primaryLabels.has(row[0]));
