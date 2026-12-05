@@ -22,7 +22,7 @@ function bindBoundaryFeature(feature,layer){const id=featureId(feature);layer.bi
 function makeMarker(feature){
  const id=featureId(feature),coordinates=feature?.geometry?.coordinates,confirmed=featureClass(feature)==='confirmed';if(!id||!Array.isArray(coordinates))return null;
  const marker=L.circleMarker([coordinates[1],coordinates[0]],{radius:7,color:confirmed?'#7d2608':'#174d73',weight:2,fillColor:confirmed?'#ff7a22':'#3e93c7',fillOpacity:.96});
- marker.bindTooltip(projectLabel(id),{sticky:true,direction:'top'}).bindPopup(popupHtml(id),{maxWidth:360});marker.on('click',async()=>{await selectMapProject(id,true);marker.openPopup()});return marker;
+ marker.bindTooltip(projectLabel(id),{sticky:true,direction:'top'}).bindPopup(popupHtml(id),{maxWidth:360});marker.on('click',()=>selectMapProject(id,true,true));return marker;
 }
 function rebuildOverview(rows=PROJECTS){
  if(!ARR_MAP||!OVERVIEW_DATA)return;
@@ -31,16 +31,15 @@ function rebuildOverview(rows=PROJECTS){
  const confirmed=shown.filter(f=>featureClass(f)==='confirmed').length,other=shown.length-confirmed;
  if(ACTIVE_PROJECT_ID&&!visible.has(ACTIVE_PROJECT_ID))clearMapSelection(false);else if(!ACTIVE_PROJECT_ID)setMapStatus(`${confirmed} limites confirmados e ${other} outras geometrias neste recorte.`);
 }
-async function selectMapProject(id,loadExact=true){
+async function selectMapProject(id,loadExact=true,keepView=false){
  if(!id||!ARR_MAP)return;ACTIVE_PROJECT_ID=String(id);const select=document.getElementById('mapProjectSearch');if(select)select.value=ACTIVE_PROJECT_ID;
- const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(point){const c=point.geometry.coordinates;ARR_MAP.flyTo([c[1],c[0]],Math.max(ARR_MAP.getZoom(),9),{animate:true,duration:.5})}
+ if(SELECTED_LAYER){ARR_MAP.removeLayer(SELECTED_LAYER);SELECTED_LAYER=null}
+ const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(point&&!keepView){const c=point.geometry.coordinates;ARR_MAP.flyTo([c[1],c[0]],Math.max(ARR_MAP.getZoom(),9),{animate:true,duration:.5})}
  if(!loadExact)return;
  try{
   const selected=await loadBoundary(ACTIVE_PROJECT_ID);if(ACTIVE_PROJECT_ID!==String(id))return;
-  if(SELECTED_LAYER){ARR_MAP.removeLayer(SELECTED_LAYER);SELECTED_LAYER=null}
-  const pointClass=featureClass(point),confirmed=pointClass==='confirmed';SELECTED_LAYER=L.geoJSON(selected,{renderer:L.canvas({padding:.8}),style:{color:confirmed?'#8f2f0b':'#174d73',weight:3,opacity:1,fillColor:confirmed?'#ff9a55':'#65b5df',fillOpacity:.18},onEachFeature:bindBoundaryFeature});
+  const pointClass=featureClass(point),confirmed=pointClass==='confirmed';SELECTED_LAYER=L.geoJSON(selected,{pane:'selectedProjectPane',renderer:L.canvas({padding:.8,pane:'selectedProjectPane'}),style:{color:confirmed?'#8f2f0b':'#174d73',weight:3,opacity:1,fillColor:confirmed?'#ff9a55':'#65b5df',fillOpacity:.18},onEachFeature:bindBoundaryFeature});
   const toggle=document.getElementById(confirmed?'layerConfirmed':'layerOther');if(toggle?.checked!==false)SELECTED_LAYER.addTo(ARR_MAP);
-  const bounds=SELECTED_LAYER.getBounds();if(bounds.isValid())ARR_MAP.fitBounds(bounds.pad(.12),{maxZoom:18,animate:true});
   setMapStatus(`${confirmed?'Limite confirmado ativo':'Outra geometria Verra ativa'}: ${projectLabel(ACTIVE_PROJECT_ID)}`,'active');
  }catch(_error){setMapStatus(`Não foi possível carregar a geometria do projeto ${id}.`,'error')}
 }
@@ -63,7 +62,7 @@ function setupMapControls(){
 function refreshVisibleMap(){if(!ARR_MAP)return;setTimeout(()=>{ARR_MAP.invalidateSize(true);if(!ACTIVE_PROJECT_ID)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15],animate:false})},80)}
 async function initMap(){
  if(typeof L==='undefined'){setMapStatus('Não foi possível carregar o componente do mapa.','error');return}
- ARR_MAP=L.map('brazilMap',{zoomControl:true,preferCanvas:true,minZoom:3,maxZoom:19,worldCopyJump:false});const zoomIn=document.querySelector('.leaflet-control-zoom-in'),zoomOut=document.querySelector('.leaflet-control-zoom-out');if(zoomIn){zoomIn.title='Aumentar zoom';zoomIn.setAttribute('aria-label','Aumentar zoom')}if(zoomOut){zoomOut.title='Diminuir zoom';zoomOut.setAttribute('aria-label','Diminuir zoom')}ARR_MAP.createPane('biomesPane');ARR_MAP.getPane('biomesPane').style.zIndex=350;
+ ARR_MAP=L.map('brazilMap',{zoomControl:true,preferCanvas:true,minZoom:3,maxZoom:19,worldCopyJump:false});const zoomIn=document.querySelector('.leaflet-control-zoom-in'),zoomOut=document.querySelector('.leaflet-control-zoom-out');if(zoomIn){zoomIn.title='Aumentar zoom';zoomIn.setAttribute('aria-label','Aumentar zoom')}if(zoomOut){zoomOut.title='Diminuir zoom';zoomOut.setAttribute('aria-label','Diminuir zoom')}ARR_MAP.createPane('biomesPane');ARR_MAP.getPane('biomesPane').style.zIndex=350;ARR_MAP.createPane('selectedProjectPane');ARR_MAP.getPane('selectedProjectPane').style.zIndex=390;
  MAP_BASELAYERS={
   street:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'© OpenStreetMap contributors'}),
   relief:L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:13,updateWhenIdle:true,keepBuffer:2,attribution:'Relevo: Esri, USGS'}),
