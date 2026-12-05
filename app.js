@@ -67,7 +67,7 @@ function detail(x){
  const primary=rows.filter(row=>primaryLabels.has(row[0]));
  const extra=rows.filter(row=>!primaryLabels.has(row[0]));
  $('detailGrid').innerHTML=primary.map(card).join('')+(extra.length?'<details class="detailMore"><summary>Outras informações do projeto</summary><div class="detailGrid detailExtra">'+extra.map(card).join('')+'</div></details>':'');
- $('detailLink').href=x.url;$('detail').showModal()
+ $('detailLink').href=x.url;$('detailLink').textContent=`Abrir registro oficial no ${x.registry} ↗`;$('detail').showModal()
 }
 options('registry','registry');options('status','status');options('category','category');options('method','method');options('state','state');
 [...fields,'q'].forEach(id=>$(id).oninput=()=>{page=1;render()});
