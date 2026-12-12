@@ -17,13 +17,15 @@ async function loadBoundary(id){
  const request=Promise.all(files.map(file=>fetchGzipJson(`${file}?v=25`))).then(parts=>({type:'FeatureCollection',features:parts.flatMap(part=>part.features||[])})).catch(error=>{DETAIL_CACHE.delete(key);throw error});
  DETAIL_CACHE.set(key,request);return request;
 }
+function geometryTitle(geo){if(geo==='Área/limite informado na documentação')return 'Área/limite informado na documentação';if(geo==='Polígono histórico')return 'Polígono histórico';if(geo==='Outra geometria')return 'Geometria associada, função não confirmada';if(geo==='Regional')return 'Referência regional';return geo||'Geometria sem classificação'}
+function geometryExplanation(geo){if(geo==='Área/limite informado na documentação')return 'O polígono representa a área ou o limite informado na documentação disponível. Ele não comprova, por si só, a área efetivamente plantada ou restaurada.';if(geo==='Polígono histórico')return 'Polígono histórico de fonte secundária; não representa um limite atual confirmado do projeto.';if(geo==='Outra geometria')return 'A fonte contém uma geometria associada, mas sua função como área do projeto ainda não foi confirmada.';if(geo==='Regional')return 'Referência regional; não deve ser interpretada como limite do projeto nem usada para calcular área plantada.';return ''}
 function popupHtml(id,feature=null){
  const p=projectById(id),f=OVERVIEW_DATA?.features?.find(x=>featureId(x)===String(id)),confirmed=featureClass(f)==='confirmed',doc=feature?.properties?.geometryClass==='document-point',files=f?.properties?.sourceFiles||[],meta=feature?.properties||{};
  if(!p)return `<strong>Projeto Verra ${mapEsc(id)}</strong>`;
  const location=meta.pointCity ? meta.pointCity+' / '+meta.pointUF : '';
  const point=feature?.geometry?.type==='Point';
  const coords=point?feature.geometry.coordinates:null;
- const title=doc?'Ponto de referência':meta.accounting?'Área de contabilização':p.geo;
+ const polygon=!!feature&&feature.geometry?.type!=='Point';const title=doc?'Ponto documentado':meta.accounting?'Área de contabilização':polygon?(meta.geometryRole||geometryTitle(p.geo)):p.geo;const explanation=polygon?geometryExplanation(p.geo):'';
  const source=doc?meta.documentSource:files.join('; ');
  const note=doc?meta.geometryRole:spatialInfo[id].note;
  return `<div class="projectPopup"><small>${mapEsc(p.registry)} ${mapEsc(id)} · ${mapEsc(title)}</small><strong>${mapEsc(p.name)}</strong>
