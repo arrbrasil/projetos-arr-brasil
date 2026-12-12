@@ -1,5 +1,5 @@
 const $=x=>document.getElementById(x),fmt=n=>new Intl.NumberFormat('pt-BR').format(n),compact=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n);
-let page=1,filtered=[],drill=null;const fields=['registry','status','category','method','state'];
+let page=1,filtered=[],drill=null;const fields=['registry','status','category','method','state','geo','ods','evidence'];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const STATUS_PT={
  'Pipeline listing (under development) approved':'Listagem em desenvolvimento aprovada',
@@ -41,9 +41,9 @@ function bars(id,data,color='#1f7a59',makeTest=null,formatLabel=value=>value){co
 function quality(id,items){$(id).innerHTML='<div class="qualityGrid">'+items.map(x=>'<article><strong>'+fmt(x[1])+'</strong><span>'+esc(x[0])+'</span><small>'+Math.round(x[1]/Math.max(filtered.length,1)*100)+'% do recorte</small></article>').join('')+'</div>'}
 function render(){
  const q=$('q').value.toLowerCase().trim();
- filtered=PROJECTS.filter(x=>fields.every(k=>$(k).value==='Todos'||x[k]===$(k).value)&&(!q||[x.id,x.name,x.developer,x.state,x.idesamState,x.municipality].some(v=>(v||'').toLowerCase().includes(q)))&&(!drill||drill.test(x)));
+ filtered=PROJECTS.filter(x=>fields.every(k=>$(k).value==='Todos'||(k==='ods'?x.ods.includes(Number($(k).value)):x[k]===$(k).value))&&(!q||[x.id,x.name,x.developer,x.state,x.idesamState,x.municipality].some(v=>(v||'').toLowerCase().includes(q)))&&(!drill||drill.test(x)));
  const pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages);
- $('total').textContent=fmt(filtered.length);
+ coverage(filtered);$('total').textContent=fmt(filtered.length);
  $('credits').textContent=compact(filtered.reduce((a,x)=>a+(Number(x.credits)||0),0))+' tCO₂e';
  const activeCount=fields.filter(id=>$(id).value!=='Todos').length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} ${activeCount===1?'filtro ativo':'filtros ativos'} · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;
  bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',20),'#d29a45',v=>x=>(x.status||'Não informado')===v,v=>display('status',v));
@@ -66,10 +66,11 @@ function detail(x){
  const card=row=>'<div><span>'+esc(row[0])+'</span><p>'+esc(row[1])+'</p></div>';
  const primary=rows.filter(row=>primaryLabels.has(row[0]));
  const extra=rows.filter(row=>!primaryLabels.has(row[0]));
- $('detailGrid').innerHTML=primary.map(card).join('')+(extra.length?'<details class="detailMore"><summary>Outras informações do projeto</summary><div class="detailGrid detailExtra">'+extra.map(card).join('')+'</div></details>':'');
+ $('detailGrid').innerHTML=goalDetails(x)+primary.map(card).join('')+(extra.length?'<details class="detailMore"><summary>Outras informações do projeto</summary><div class="detailGrid detailExtra">'+extra.map(card).join('')+'</div></details>':'');
  $('detailLink').href=x.url;$('detailLink').textContent=`Abrir registro oficial no ${x.registry} ↗`;$('detail').showModal()
 }
-options('registry','registry');options('status','status');options('category','category');options('method','method');options('state','state');
+options('geo','geo');options('evidence','evidence');for(const [n,name] of Object.entries(goalNames))$('ods').add(new Option(n+' · '+name,n));options('registry','registry');options('status','status');options('category','category');options('method','method');options('state','state');
 [...fields,'q'].forEach(id=>$(id).oninput=()=>{page=1;render()});
 $('clear').onclick=()=>{fields.forEach(x=>$(x).value='Todos');$('q').value='';drill=null;page=1;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};document.querySelector('.x').onclick=()=>$('detail').close();render();
+

@@ -11,8 +11,8 @@ function setMapStatus(text,kind=''){const el=document.getElementById('mapStatus'
 async function fetchJson(url){const response=await fetch(url,{cache:'force-cache'});if(!response.ok)throw new Error('Arquivo geográfico indisponível');return response.json()}
 async function fetchGzipJson(url){const response=await fetch(url,{cache:'force-cache'});if(!response.ok)throw new Error('Arquivo geográfico indisponível');if(typeof DecompressionStream!=='function')throw new Error('Navegador sem suporte à descompactação');const stream=response.body.pipeThrough(new DecompressionStream('gzip'));return new Response(stream).json()}
 async function loadBoundary(id){
- const key=String(id);if(DETAIL_CACHE.has(key))return DETAIL_CACHE.get(key);
- const point=OVERVIEW_DATA.features.find(f=>featureId(f)===key),files=point?.properties?.assetFiles||[];
+ const account=spatialInfo[id].account&&$('account').checked;const key=String(id)+(account?'_conta':'');if(DETAIL_CACHE.has(key))return DETAIL_CACHE.get(key);
+ const point=OVERVIEW_DATA.features.find(f=>featureId(f)===String(id)),files=account?[spatialInfo[id].account]:point?.properties?.assetFiles||[];
  setMapStatus(`Carregando a geometria do projeto ${key}…`,'loading');
  const request=Promise.all(files.map(file=>fetchGzipJson(`${file}?v=25`))).then(parts=>({type:'FeatureCollection',features:parts.flatMap(part=>part.features||[])})).catch(error=>{DETAIL_CACHE.delete(key);throw error});
  DETAIL_CACHE.set(key,request);return request;
@@ -21,43 +21,63 @@ function popupHtml(id,feature=null){
  const p=projectById(id),f=OVERVIEW_DATA?.features?.find(x=>featureId(x)===String(id)),confirmed=featureClass(f)==='confirmed',doc=feature?.properties?.geometryClass==='document-point',files=f?.properties?.sourceFiles||[],meta=feature?.properties||{};
  if(!p)return `<strong>Projeto Verra ${mapEsc(id)}</strong>`;
  const docInfo=doc?`<span><b>Ponto documental:</b> ${mapEsc(meta.pointLabel||'ponto de monitoramento')}</span><span><b>Fonte:</b> ${mapEsc(meta.documentSource||meta.sourceFiles?.join('; ')||'documento do projeto')}</span><span><b>Interpretação:</b> ${mapEsc(meta.geometryRole||'ponto de referência; não é limite de área')}</span>`:'';
- return `<div class="projectPopup"><small>${mapEsc(p.registry.toUpperCase())} ${mapEsc(p.id)} · ${doc?'PONTO DOCUMENTAL':confirmed?'LIMITE CONFIRMADO':'OUTRA GEOMETRIA'}</small><strong>${mapEsc(p.name)}</strong><span><b>Localização:</b> ${mapEsc(p.municipality?[p.municipality,window.arrDisplay?window.arrDisplay('state',p.idesamState||p.state):(p.idesamState||p.state)].filter(Boolean).join(' — '):(window.arrDisplay?window.arrDisplay('state',p.idesamState||p.state):p.idesamState||p.state)||'não informada')}</span>${docInfo}<span><b>Arquivo original:</b> ${mapEsc(doc?(meta.sourceFiles||[]).join('; '):(files.join('; ')||'não informado'))}</span><div class="projectPopupActions"><button type="button" data-project-detail="${mapEsc(p.id)}">Ver detalhes no painel</button>${p.url?`<a href="${mapEsc(p.url)}" target="_blank" rel="noreferrer">Abrir registro oficial na ${mapEsc(p.registry)} ↗</a>`:''}</div></div>`;
+ return `<div class="projectPopup"><small>${mapEsc(p.registry.toUpperCase())} ${mapEsc(p.id)} · ${doc?'PONTO DE REFERÊNCIA':meta.accounting?'ÁREA DE CONTABILIZAÇÃO':mapEsc(p.geo)}</small><strong>${mapEsc(p.name)}</strong><span><b>Localização:</b> ${mapEsc(p.municipality?[p.municipality,window.arrDisplay?window.arrDisplay('state',p.idesamState||p.state):(p.idesamState||p.state)].filter(Boolean).join(' — '):(window.arrDisplay?window.arrDisplay('state',p.idesamState||p.state):p.idesamState||p.state)||'não informada')}</span>${docInfo}<span><b>Fonte:</b> ${mapEsc(doc?(meta.sourceFiles||[]).join('; '):(files.join('; ')||'não informado'))}</span><div class="projectPopupActions"><button type="button" data-project-detail="${mapEsc(p.id)}">Ver detalhes no painel</button>${p.url?`<a href="${mapEsc(p.url)}" target="_blank" rel="noreferrer">Abrir registro oficial na ${mapEsc(p.registry)} ↗</a>`:''}</div></div>`;
 }
-function bindBoundaryFeature(feature,layer){const id=featureId(feature);layer.bindTooltip(projectLabel(id),{sticky:true,direction:'top'});layer.bindPopup(popupHtml(id),{maxWidth:320})}
+function bindBoundaryFeature(feature,layer){const id=featureId(feature);layer.bindTooltip(projectLabel(id),{sticky:true,direction:'top'});layer.bindPopup(popupHtml(id,feature),{maxWidth:320})}
 function makeMarker(feature){
  const id=featureId(feature),coordinates=feature?.geometry?.coordinates,kind=featureClass(feature),confirmed=kind==='confirmed',documentPoint=kind==='document';if(!id||!Array.isArray(coordinates))return null;
  const marker=L.circleMarker([coordinates[1],coordinates[0]],{radius:documentPoint?5:7,color:documentPoint?'#205b3d':confirmed?'#7d2608':'#174d73',weight:2,fillColor:documentPoint?'#57a773':confirmed?'#ff7a22':'#3e93c7',fillOpacity:.96});
- marker.bindTooltip(feature?.properties?.pointLabel||projectLabel(id),{sticky:true,direction:'top'}).bindPopup(popupHtml(id,feature),{maxWidth:360});marker.on('click',()=>selectMapProject(id,true,true));return marker;
+ marker.bindTooltip(mapEsc(feature?.properties?.pointLabel||projectLabel(id)),{sticky:true,direction:'top'}).bindPopup(popupHtml(id,feature),{maxWidth:360});marker.on('click',()=>selectMapProject(id,true,true));return marker;
 }
 function rebuildOverview(rows=PROJECTS){
- if(!ARR_MAP||!OVERVIEW_DATA)return;
- const visible=new Set(rows.filter(p=>p.registry==='Verra').map(p=>String(p.id)));
+ if(!ARR_MAP||!OVERVIEW_DATA)return; ARR_MAP.closePopup();refreshProjectList(rows);
+ const visible=new Set(rows.map(p=>String(p.id)));
  CONFIRMED_MARKERS.clearLayers();OTHER_MARKERS.clearLayers();DOCUMENT_MARKERS.clearLayers();const shown=OVERVIEW_DATA.features.filter(f=>visible.has(featureId(f)));shown.forEach(f=>{const marker=makeMarker(f);if(marker){const kind=featureClass(f);(kind==='confirmed'?CONFIRMED_MARKERS:kind==='document'?DOCUMENT_MARKERS:OTHER_MARKERS).addLayer(marker)}});
- const confirmed=shown.filter(f=>featureClass(f)==='confirmed').length,documentPoints=shown.filter(f=>featureClass(f)==='document').length,other=shown.length-confirmed-documentPoints;
- if(ACTIVE_PROJECT_ID&&!visible.has(ACTIVE_PROJECT_ID))clearMapSelection(false);else if(!ACTIVE_PROJECT_ID)setMapStatus(`${confirmed} limites confirmados, ${other} outras geometrias e ${documentPoints} pontos documentais neste recorte.`);
+ if(ACTIVE_PROJECT_ID&&!visible.has(ACTIVE_PROJECT_ID))clearMapSelection(false);
+ if(!ACTIVE_PROJECT_ID)setMapStatus(geometryProjects({features:shown}).size+' registros com localização. Selecione um marcador para consultar a fonte.');
 }
 async function selectMapProject(id,loadExact=true,keepView=false){
- if(!id||!ARR_MAP)return;ACTIVE_PROJECT_ID=String(id);const select=document.getElementById('mapProjectSearch');if(select)select.value=ACTIVE_PROJECT_ID;
+ if(!id||!ARR_MAP||!OVERVIEW_DATA)return;
+ if(ACTIVE_PROJECT_ID!==String(id))$('account').checked=false;
+ $('accountControl').hidden=!spatialInfo[id].account;
+ $('accountControl').style.display=spatialInfo[id].account?'flex':'none';
+ const seq=++selectionSequence;ACTIVE_PROJECT_ID=String(id);const select=document.getElementById('mapProjectSearch');if(select)select.value=ACTIVE_PROJECT_ID;
  if(SELECTED_LAYER){ARR_MAP.removeLayer(SELECTED_LAYER);SELECTED_LAYER=null}
- const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(point&&!keepView){const c=point.geometry.coordinates;ARR_MAP.flyTo([c[1],c[0]],Math.max(ARR_MAP.getZoom(),9),{animate:true,duration:.5})}
+ const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);
+ if(!point)return;
+ if(!point.properties.assetFiles?.length){
+  const matches=OVERVIEW_DATA.features.filter(f=>featureId(f)===String(id));
+  if(!keepView){
+   if(!$('layerDocumentPoints').checked)$('layerDocumentPoints').click();
+   ARR_MAP.fitBounds(matches.map(f=>f.geometry.coordinates.slice().reverse()),{maxZoom:12,padding:[24,24]});
+   if(matches.length===1)L.popup().setLatLng(point.geometry.coordinates.slice().reverse()).setContent(popupHtml(id,point)).openOn(ARR_MAP);
+  }
+  setMapStatus(projectLabel(id)+' · '+matches.length+' ponto(s) de referência','active');return;
+ }
  if(!loadExact)return;
  try{
-  const selected=await loadBoundary(ACTIVE_PROJECT_ID);if(ACTIVE_PROJECT_ID!==String(id))return;
+  const selected=await loadBoundary(ACTIVE_PROJECT_ID);if(seq!==selectionSequence)return;
   const pointClass=featureClass(point),confirmed=pointClass==='confirmed';SELECTED_LAYER=L.geoJSON(selected,{pane:'selectedProjectPane',renderer:L.canvas({padding:.8,pane:'selectedProjectPane'}),style:{color:confirmed?'#8f2f0b':'#174d73',weight:3,opacity:1,fillColor:confirmed?'#ff9a55':'#65b5df',fillOpacity:.18},onEachFeature:bindBoundaryFeature});
-  const toggle=document.getElementById(confirmed?'layerConfirmed':'layerOther');if(toggle?.checked!==false)SELECTED_LAYER.addTo(ARR_MAP);
-  setMapStatus(`${confirmed?'Limite confirmado ativo':'Outra geometria Verra ativa'}: ${projectLabel(ACTIVE_PROJECT_ID)}`,'active');
- }catch(_error){setMapStatus(`Não foi possível carregar a geometria do projeto ${id}.`,'error')}
+  const toggle=document.getElementById(confirmed?'layerConfirmed':'layerOther');if(toggle&&!toggle.checked)toggle.click();SELECTED_LAYER.addTo(ARR_MAP);if(!keepView&&SELECTED_LAYER.getBounds().isValid())ARR_MAP.fitBounds(SELECTED_LAYER.getBounds(),{maxZoom:15,padding:[28,28]});
+  setMapStatus(`${$('account').checked?'Área de contabilização':spatialInfo[id].kind}: ${projectLabel(ACTIVE_PROJECT_ID)}`,'active');
+ }catch(_error){if(seq!==selectionSequence)return;setMapStatus(`Não foi possível carregar a geometria do projeto ${id}.`,'error')}
 }
 function clearMapSelection(fit=true){
- ACTIVE_PROJECT_ID='';const select=document.getElementById('mapProjectSearch');if(select)select.value='';
+ ++selectionSequence;ARR_MAP.closePopup();$('accountControl').style.display='none';$('account').checked=false;ACTIVE_PROJECT_ID='';const select=document.getElementById('mapProjectSearch');if(select)select.value='';
  if(SELECTED_LAYER){ARR_MAP.removeLayer(SELECTED_LAYER);SELECTED_LAYER=null}
  if(fit)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15]});
- const confirmed=OVERVIEW_DATA.features.filter(f=>featureClass(f)==='confirmed').length,documentPoints=OVERVIEW_DATA.features.filter(f=>featureClass(f)==='document').length,other=OVERVIEW_DATA.features.length-confirmed-documentPoints;setMapStatus(`${confirmed} limites confirmados, ${other} outras geometrias e ${documentPoints} pontos documentais disponíveis.`);
+ setMapStatus($('coverage').textContent);
+}
+let selectionSequence=0;
+function refreshProjectList(rows){
+ const select=document.getElementById('mapProjectSearch'),ids=geometryProjects(OVERVIEW_DATA);
+ select.innerHTML='<option value="">Selecione por nome ou ID…</option>'+rows.filter(p=>ids.has(String(p.id))).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR')).map(p=>{const f=OVERVIEW_DATA.features.find(x=>featureId(x)===String(p.id)),kind=p.geo;return `<option value="${mapEsc(p.id)}">[${kind}] ${mapEsc(p.id)} — ${mapEsc(p.name)}</option>`}).join('');
+ select.value=ACTIVE_PROJECT_ID;
 }
 function setupMapControls(){
- const select=document.getElementById('mapProjectSearch'),ids=geometryProjects(OVERVIEW_DATA);
- select.innerHTML='<option value="">Selecione por nome ou ID…</option>'+MAP_PROJECTS().filter(p=>ids.has(String(p.id))).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR')).map(p=>{const f=OVERVIEW_DATA.features.find(x=>featureId(x)===String(p.id)),kind=featureClass(f)==='confirmed'?'Limite':'Outra geometria';return `<option value="${mapEsc(p.id)}">[${kind}] ${mapEsc(p.id)} — ${mapEsc(p.name)}</option>`}).join('');
- select.onchange=()=>select.value&&selectMapProject(select.value,true);document.getElementById('mapClearSelection').onclick=()=>clearMapSelection(true);
+ const select=$('mapProjectSearch');
+ $('account').onchange=()=>selectMapProject(ACTIVE_PROJECT_ID,true);
+ select.onchange=()=>select.value?selectMapProject(select.value,true):clearMapSelection();document.getElementById('mapClearSelection').onclick=()=>clearMapSelection(true);
  document.getElementById('layerConfirmed').onchange=e=>{e.target.checked?CONFIRMED_MARKERS.addTo(ARR_MAP):ARR_MAP.removeLayer(CONFIRMED_MARKERS);const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(SELECTED_LAYER&&featureClass(point)==='confirmed')(e.target.checked?SELECTED_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(SELECTED_LAYER))};
  document.getElementById('layerOther').onchange=e=>{e.target.checked?OTHER_MARKERS.addTo(ARR_MAP):ARR_MAP.removeLayer(OTHER_MARKERS);const point=OVERVIEW_DATA.features.find(f=>featureId(f)===ACTIVE_PROJECT_ID);if(SELECTED_LAYER&&featureClass(point)==='other')(e.target.checked?SELECTED_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(SELECTED_LAYER))};
  document.getElementById('layerDocumentPoints').onchange=e=>e.target.checked?DOCUMENT_MARKERS.addTo(ARR_MAP):ARR_MAP.removeLayer(DOCUMENT_MARKERS);
@@ -77,7 +97,8 @@ async function initMap(){
  BASE_LAYER=MAP_BASELAYERS.street.addTo(ARR_MAP);
  BIOMES_LAYER=L.gridLayer({tileSize:256,opacity:.36,pane:'biomesPane',updateWhenIdle:true,keepBuffer:1,attribution:'Biomas: IBGE · serviço cartográfico SGB'});BIOMES_LAYER.createTile=function(coords,done){const tile=L.DomUtil.create('img','leaflet-tile');tile.alt='';tile.setAttribute('role','presentation');tile.onload=()=>done(null,tile);tile.onerror=error=>done(error,tile);const bounds=this._tileCoordsToBounds(coords),params=new URLSearchParams({bbox:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(','),bboxSR:'4326',imageSR:'4326',size:'256,256',format:'png32',transparent:'true',layers:'show:0',f:'image'});tile.src='https://geoportal.sgb.gov.br/server/rest/services/pronasolos/biomas/MapServer/export?'+params.toString();return tile;};
  CONFIRMED_MARKERS=L.layerGroup().addTo(ARR_MAP);OTHER_MARKERS=L.layerGroup().addTo(ARR_MAP);DOCUMENT_MARKERS=L.layerGroup().addTo(ARR_MAP);ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15]});
- try{OVERVIEW_DATA=await fetchJson('project-spatial-points.geo.json?v=25');setupMapControls();rebuildOverview(PROJECTS)}catch(_error){setMapStatus('Não foi possível carregar os pontos dos projetos.','error')}
+ try{OVERVIEW_DATA=await fetchJson('project-spatial-points.geo.json?v=26');setupMapControls();rebuildOverview(filtered)}catch(_error){setMapStatus('Não foi possível carregar os pontos dos projetos.','error')}
  window.addEventListener('resize',refreshVisibleMap);
 }
 window.updateMap=rows=>rebuildOverview(rows);window.refreshArrMap=refreshVisibleMap;window.addEventListener('DOMContentLoaded',initMap);
+
