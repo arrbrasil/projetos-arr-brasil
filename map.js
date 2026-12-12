@@ -36,7 +36,7 @@ function bindBoundaryFeature(feature,layer){const id=featureId(feature);layer.bi
 function makeMarker(feature){
  const id=featureId(feature),coordinates=feature?.geometry?.coordinates,kind=featureClass(feature),confirmed=kind==='confirmed',documentPoint=kind==='document';if(!id||!Array.isArray(coordinates))return null;
  const marker=L.circleMarker([coordinates[1],coordinates[0]],{radius:documentPoint?5:7,color:documentPoint?'#205b3d':confirmed?'#7d2608':'#174d73',weight:2,fillColor:documentPoint?'#57a773':confirmed?'#ff7a22':'#3e93c7',fillOpacity:.96});
- marker.bindTooltip(mapEsc((feature.properties.pointLabel||projectLabel(id))+' · '+feature.properties.pointCity+' / '+feature.properties.pointUF),{sticky:true,direction:'top'}).bindPopup(popupHtml(id,feature),{maxWidth:360});marker.on('click',()=>selectMapProject(id,true,true));return marker;
+ marker.bindTooltip(mapEsc((feature.properties.pointLabel||projectLabel(id))+' · '+feature.properties.pointCity+' / '+feature.properties.pointUF),{sticky:true,direction:'top'}).bindPopup(popupHtml(id,feature),{maxWidth:360});marker.on('click',()=>selectMapProject(id,true));return marker;
 }
 function rebuildOverview(rows=PROJECTS){
  if(!ARR_MAP||!OVERVIEW_DATA)return; ARR_MAP.closePopup();refreshProjectList(rows);
@@ -67,7 +67,7 @@ async function selectMapProject(id,loadExact=true,keepView=false){
  try{
   const selected=await loadBoundary(ACTIVE_PROJECT_ID);if(seq!==selectionSequence)return;
   const pointClass=featureClass(point),confirmed=pointClass==='confirmed';SELECTED_LAYER=L.geoJSON(selected,{pane:'selectedProjectPane',renderer:L.canvas({padding:.8,pane:'selectedProjectPane'}),style:{color:confirmed?'#8f2f0b':'#174d73',weight:3,opacity:1,fillColor:confirmed?'#ff9a55':'#65b5df',fillOpacity:.18},onEachFeature:bindBoundaryFeature});
-  const toggle=document.getElementById(confirmed?'layerConfirmed':'layerOther');if(toggle&&!toggle.checked)toggle.click();SELECTED_LAYER.addTo(ARR_MAP);if(!keepView&&SELECTED_LAYER.getBounds().isValid())ARR_MAP.fitBounds(SELECTED_LAYER.getBounds(),{maxZoom:15,padding:[28,28]});
+  const toggle=document.getElementById(confirmed?'layerConfirmed':'layerOther');if(toggle&&!toggle.checked)toggle.click();SELECTED_LAYER.addTo(ARR_MAP);if(!keepView&&SELECTED_LAYER.getBounds().isValid())ARR_MAP.fitBounds(SELECTED_LAYER.getBounds(),{maxZoom:17,padding:[20,20],maxZoomSnap:0.5});
   setMapStatus(`${$('account').checked?'Área de contabilização':spatialInfo[id].kind}: ${projectLabel(ACTIVE_PROJECT_ID)}`,'active');
  }catch(_error){if(seq!==selectionSequence)return;setMapStatus(`Não foi possível carregar a geometria do projeto ${id}.`,'error')}
 }
