@@ -31,6 +31,7 @@ function popupHtml(id,feature=null){
  return `<div class="projectPopup"><small>${mapEsc(p.registry)} ${mapEsc(id)} · ${mapEsc(title)}</small><strong>${mapEsc(p.name)}</strong>
  ${meta.pointLabel?'<span><b>'+mapEsc(meta.pointLabel)+'</b></span>':''}
  ${location?'<span><b>Município do ponto:</b> '+mapEsc(location)+'</span><span>Lat. '+coords[1].toFixed(5)+' · Long. '+coords[0].toFixed(5)+'</span><small>Localização aproximada pela malha do IBGE</small>':''}
+ ${explanation?'<span><b>Interpretação da geometria:</b> '+mapEsc(explanation)+'</span>':''}
  ${point&&!doc?'<span>Marcador de referência dentro de uma das áreas do arquivo.</span>':''}
  <span>${mapEsc(note)}</span><span><b>Fonte:</b> ${mapEsc(source||'Cadastro do projeto')}</span><div class="projectPopupActions"><button type="button" data-project-detail="${mapEsc(p.id)}">Ver detalhes no painel</button>${p.url?`<a href="${mapEsc(p.url)}" target="_blank" rel="noreferrer">Abrir registro oficial na ${mapEsc(p.registry)} ↗</a>`:''}</div></div>`;
 }
