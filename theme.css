@@ -251,3 +251,9 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:24px 0 10px;font
 .dashboardContent td{padding:7px}
 @media(max-width:1000px){.exploreWorkspace{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0}.exploreWorkspace>#dashboard{order:1;height:75vh;min-height:600px}.exploreWorkspace>#mapa{order:2;height:68vh;min-height:500px}.dashboardContent .charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){main{padding:0 10px 22px}.exploreWorkspace{gap:10px}.exploreWorkspace>#dashboard{height:74vh;min-height:580px}.exploreWorkspace>#mapa{height:62vh;min-height:440px}.dashboardShell{padding:8px}.dashboardChoose{gap:6px}.dashboardChoose label{font-size:9px}.dashboardShell .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboardContent .charts{grid-template-columns:1fr}.exploreWorkspace #mapa .mapPanel{padding:10px}}
+
+.dashboardContent>.mapNotice{margin:6px 0 0;padding:9px;border-radius:9px;box-shadow:none}
+.dashboardContent>.mapNotice summary{font-size:9px}
+.dashboardContent>.mapNotice .mapNoticeContent{padding-top:6px}
+.dashboardContent>.mapNotice h2{font-size:13px}
+.dashboardContent>.mapNotice p{font-size:9px;line-height:1.4;margin:6px 0}
