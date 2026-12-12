@@ -58,13 +58,13 @@ function socialTable(data){
  return '<div class="socialTableWrap"><table><thead><tr><th>Dimensão</th><th>Recorte</th><th>Resultado reportado</th><th>Recorte de gênero</th><th>Acumulado da vida do projeto</th><th>Fonte no relatório</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function socialOverview(){
- const cards=Object.entries(SOCIAL_DATA).map(([id,data])=>{
+ const cards=Object.entries(SOCIAL_DATA).filter(([id])=>filtered.some(project=>project.id===id)).map(([id,data])=>{
   const highlights=data.metrics.slice(0,4).map(m=>'<li><b>'+socialEscape(m.category)+'</b><span>'+socialEscape(m.result)+(m.women?' · '+socialEscape(m.women):'')+'</span></li>').join('');
   const project=PROJECTS.find(p=>p.id===id);
   const url=project?project.url:'https://registry.verra.org/app/projectDetail/CCB/1653';
   return '<article class="socialProject"><div><b>PROJETO '+socialEscape(id)+'</b><h3>'+socialEscape(data.name)+'</h3><small>Monitoramento: '+socialEscape(data.period)+'</small></div><ul>'+highlights+'</ul><details class="socialMore"><summary>Ver todos os indicadores e fontes</summary>'+socialTable(data)+'<p class="socialNote">'+socialEscape(data.basis)+'</p><a href="'+socialEscape(url)+'" target="_blank" rel="noreferrer">Abrir registro e documentos oficiais ↗</a></details></article>';
  }).join('');
- return '<div class="socialGrid">'+cards+'</div><p class="socialNote">A amostra reúne quatro projetos com relatórios de monitoramento consultados. O painel é complementar e não acompanha os filtros do portfólio de 66 registros. Os números pertencem a períodos e definições diferentes; categorias podem se sobrepor e não devem ser somadas como pessoas únicas. Dados não desagregados por gênero permanecem identificados como tais.</p>';
+ return (cards?'<div class="socialGrid">'+cards+'</div>':'<p class="empty">Nenhum projeto com indicadores sociais documentados está no recorte atual.</p>')+'<p class="socialNote">A amostra reúne quatro projetos com relatórios de monitoramento consultados e acompanha os filtros do painel. Os números pertencem a períodos e definições diferentes; categorias podem se sobrepor e não devem ser somadas como pessoas únicas. Dados não desagregados por gênero permanecem identificados como tais.</p>';
 }
 function socialDetails(project){
  const data=SOCIAL_DATA[project.id];if(!data)return '';
