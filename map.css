@@ -50,3 +50,5 @@ dialog#detail::backdrop{background:#0a211977}
 @media(max-width:560px){dialog#detail[open]{width:100vw;padding:21px 18px 14px}#detailGrid{grid-template-columns:1fr}.mapLegend{font-size:12px}}
 
 .leaflet-top.leaflet-left{left:auto;right:12px;top:12px}
+
+.mapLegendNote{flex-basis:100%;margin:2px 0 0;color:#486158;font-size:12px;line-height:1.5}
