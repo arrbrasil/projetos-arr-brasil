@@ -58,7 +58,7 @@ function socialTable(data){
  return '<div class="socialTableWrap"><table><thead><tr><th>Dimensão</th><th>Recorte</th><th>Resultado reportado</th><th>Recorte de gênero</th><th>Acumulado da vida do projeto</th><th>Fonte no relatório</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function socialOverview(){
- const cards=Object.entries(SOCIAL_DATA).filter(([id])=>filtered.some(project=>project.id===id)).map(([id,data])=>{
+ const cards=Object.entries(SOCIAL_DATA).filter(([id])=>filtered.some(project=>String(project.id)===id)).map(([id,data])=>{
   const highlights=data.metrics.slice(0,4).map(m=>'<li><b>'+socialEscape(m.category)+'</b><span>'+socialEscape(m.result)+(m.women?' · '+socialEscape(m.women):'')+'</span></li>').join('');
   const project=PROJECTS.find(p=>p.id===id);
   const url=project?project.url:'https://registry.verra.org/app/projectDetail/CCB/1653';
