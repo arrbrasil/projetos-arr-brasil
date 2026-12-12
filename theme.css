@@ -267,3 +267,49 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:24px 0 10px;font
 .dashboardShell .filterTools>button#clear{position:relative;z-index:1;min-height:34px;margin:0;padding:0 8px;border:1px solid #d8e4dd;border-radius:8px;background:#e7f3ec;color:var(--green-dark);font-size:9px;font-weight:700;cursor:pointer}
 .dashboardShell .filterTools>button#clear:hover{background:#dceee3}
 @media(max-width:580px){.dashboardShell .filterTools{grid-template-columns:minmax(0,1fr) auto;gap:5px}.dashboardShell .filterTools>button#clear{padding:0 6px;font-size:8px}}
+
+/* Side panel for filters and standardized controls */
+.dashboardShell{display:grid;grid-template-columns:minmax(205px,245px) minmax(0,1fr);gap:10px;align-items:stretch;height:100%;min-height:0;margin:0;padding:10px;overflow:hidden;border:1px solid #e2ebe5;border-radius:15px;background:#f5f8f6}
+.dashboardSidebar{position:relative;top:auto;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;max-height:100%;overflow:auto;padding:11px;border:1px solid #e2ebe5;border-radius:11px;background:#fff;box-shadow:none}
+.dashboardSidebarTitle b{color:var(--green);font-size:9px;letter-spacing:.12em}
+.dashboardSidebarTitle h2{font-size:17px;margin:2px 0}
+.dashboardSidebarTitle p{font-size:10px;line-height:1.4;margin:3px 0 0}
+.dashboardSidebar .dashboardChoose{display:grid;grid-template-columns:1fr;gap:5px;padding:0;border:0;background:transparent}
+.dashboardSidebar .dashboardChoose>strong{font-size:9px}
+.dashboardSidebar .dashboardChoose label{display:flex;align-items:center;min-height:34px;width:100%;padding:6px 8px;border:1px solid #d8e4dd;border-radius:7px;background:#fbfdfb;font-size:10px}
+.dashboardSidebar .filterTools{display:flex;flex-direction:column;gap:7px;min-width:0}
+.dashboardSidebar .filterTools>.filterPanel{width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dashboardSidebar .filterTools>.filterPanel>summary{min-height:34px;padding:7px 0;font-size:11px}
+.dashboardSidebar .filterTools>.filterPanel>summary small{font-size:9px}
+.dashboardSidebar .filterTools .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 0 0;border-top:1px solid #edf2ef}
+.dashboardSidebar .filters>.search{grid-column:auto}
+.dashboardSidebar .filters label{min-width:0;font-size:9px}
+.dashboardSidebar .filters input,.dashboardSidebar .multiFilter>summary,.dashboardSidebar .filterTools>button#clear{width:100%;height:38px;min-height:38px;box-sizing:border-box}
+.dashboardSidebar .filters input{padding:0 8px;font-size:11px}
+.dashboardSidebar .multiFilter>summary{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 8px;border:1px solid #d8e4dd;border-radius:7px;background:#fbfdfb;color:#3d594c;font-size:10px;line-height:1.2}
+.dashboardSidebar .multiFilter>summary small{font-size:9px}
+.dashboardSidebar .multiOptions{max-height:200px}
+.dashboardSidebar .multiOptions label{display:flex;align-items:flex-start;min-height:30px;width:100%;padding:6px 5px;font-size:10px}
+.dashboardSidebar .multiOptions label span{min-width:0;overflow-wrap:anywhere}
+.dashboardSidebar .filterTools>button#clear{padding:0 8px;border:1px solid #d8e4dd;border-radius:7px;background:#e7f3ec;color:var(--green-dark);font-size:10px;font-weight:700;cursor:pointer}
+.dashboardSidebar .filterTools>button#clear:hover{background:#dceee3}
+.dashboardSidebar #drillChip{margin:0;padding:8px;font-size:10px}
+.dashboardMain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.dashboardMain .dashboardTop{flex:0 0 auto}
+.dashboardContent{flex:1 1 auto;min-width:0;min-height:0;overflow:auto}
+.tabs{flex-wrap:wrap;overflow:visible}
+.tabs button{flex:1 1 145px;min-width:0;white-space:normal;text-align:center;line-height:1.25}
+@media(max-width:1180px){
+ .exploreWorkspace{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0}
+ .exploreWorkspace>#mapa{order:1;height:68vh;min-height:500px}
+ .exploreWorkspace>#dashboard{order:2;height:75vh;min-height:600px}
+}
+@media(max-width:760px){
+ .exploreWorkspace>#dashboard{height:auto;min-height:0}
+ .dashboardShell{grid-template-columns:1fr;height:auto;min-height:0;overflow:visible}
+ .dashboardSidebar{max-height:none;overflow:visible}
+ .dashboardMain{min-height:0}
+ .dashboardContent{overflow:visible}
+ .dashboardContent .charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){.dashboardContent .charts{grid-template-columns:1fr}.dashboardSidebar .multiFilter>summary{font-size:11px}}
