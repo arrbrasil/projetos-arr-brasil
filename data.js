@@ -1291,7 +1291,7 @@ const PROJECTS=[
     "category": "ARR",
     "method": "AR-ACM0001",
     "status": "Canceled",
-    "url": "https://greentrace.ice.com/acr/projects",
+    "url": "https://acr2.apx.com/mymodule/reg/prjView.asp?id1=105",
     "sourceRecordUrl": "https://app.restorationscope.com/carbon-projects/projects/acr105-boa-vista-a-r",
     "dataSource": "Restoration Scope (catálogo ARR; 07/12/2026)",
     "issued": "2572210",
