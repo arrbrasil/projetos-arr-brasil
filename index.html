@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projetos ARR no Brasil</title>
 <meta name="description" content="Mapa interativo e painel de projetos de florestamento, reflorestamento e revegetação no Brasil.">
-<link rel="stylesheet" href="style.css?v=24"><link rel="stylesheet" href="tabs.css?v=20"><link rel="stylesheet" href="drill.css?v=19"><link rel="stylesheet" href="leaflet.css?v=20"><link rel="stylesheet" href="map.css?v=34"><link rel="stylesheet" href="hint.css?v=19">
+<link rel="stylesheet" href="style.css?v=24"><link rel="stylesheet" href="tabs.css?v=20"><link rel="stylesheet" href="drill.css?v=19"><link rel="stylesheet" href="leaflet.css?v=20"><link rel="stylesheet" href="map.css?v=35"><link rel="stylesheet" href="hint.css?v=19">
 <style>.filterPanel[open]+#drillChip+.clickHint{margin-top:10px}
 .filters select{min-width:0;width:100%}.filters label{min-width:0}
 @media(min-width:960px){.filterPanel .filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -27,12 +27,12 @@
       <div class="mapControlGroup"><b>MAPA BASE</b><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
       <div class="mapControlGroup"><b>CAMADAS TEMÁTICAS</b><div class="layerList">
         <label id="accountControl" hidden style="display:none"><input type="checkbox" id="account"> Mostrar área de contabilização em vez da área do projeto</label><label><input id="layerBiomes" type="checkbox"> Biomas do Brasil (IBGE)</label>
-        <label><input id="layerConfirmed" type="checkbox" checked> Áreas e limites declarados</label>
-        <label><input id="layerOther" type="checkbox" checked> Outras áreas e mapas regionais</label>
+        <label><input id="layerConfirmed" type="checkbox" checked> Projetos com área/limite informado (marcadores)</label>
+        <label><input id="layerOther" type="checkbox" checked> Geometrias sem função confirmada (marcadores)</label>
         <label><input id="layerDocumentPoints" type="checkbox" checked> Pontos de referência e monitoramento</label>
       </div></div>
-      <p class="mapHelp">Selecione um registro para ver suas feições. Pontos coincidentes podem ser consultados pelo nome ou ID.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
-    <div class="mapLegend"><span><i class="legendPoint confirmedPoint"></i> Área declarada</span><span><i class="legendPoint otherPoint"></i> Outras áreas</span><span><i class="legendPoint otherPoint" style="background:#57a773;border-color:#205b3d"></i> Referência pontual</span><span class="mapSource">Fundos: OpenStreetMap / Esri · Biomas: IBGE / SGB · imagens variam por área</span></div>
+      <p class="mapHelp">Os marcadores mostram projetos localizados. Selecione um para ver polígonos: limite/área documentada, polígono histórico ou geometria de função ainda não confirmada.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
+    <div class="mapLegend"><span><i class="legendPoint confirmedPoint"></i> Projeto com área/limite informado</span><span><i class="legendPoint otherPoint"></i> Geometria não confirmada</span><span><i class="legendPoint otherPoint" style="background:#57a773;border-color:#205b3d"></i> Referência pontual</span><p class="mapLegendNote">Ao abrir um projeto, o polígono aparece com sua classificação. Área/limite documentado não significa automaticamente área efetivamente plantada ou restaurada; polígonos históricos e geometrias sem função confirmada são mostrados separadamente.</p><span class="mapSource">Fundos: OpenStreetMap / Esri · Biomas: IBGE / SGB · imagens variam por área</span></div>
   </article>
 </section>
 <section id="dashboard" class="dashboardShell pageSection">
@@ -72,5 +72,5 @@
 <footer>Elaboração acadêmica: Rafaela Rodrigues da Silva · Fontes: registros públicos Verra, Gold Standard e Isometric; dados territoriais complementares: Idesam · Limites de biomas: IBGE.<small>Conferência de novas entradas ARR na Verra: 04/12/2026.</small></footer>
 </main>
 <dialog id="detail"><button class="x">×</button><b id="detailTag"></b><h2 id="detailTitle"></h2><div id="detailGrid"></div><a id="detailLink" target="_blank" rel="noreferrer">Abrir registro original ↗</a></dialog>
-<script src="leaflet.js?v=20"></script><script src="data.js?v=22"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=34"></script><script src="dashboard.js?v=2"></script><script src="map.js?v=41"></script>
+<script src="leaflet.js?v=20"></script><script src="data.js?v=22"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=34"></script><script src="dashboard.js?v=2"></script><script src="map.js?v=42"></script>
 </body></html>
