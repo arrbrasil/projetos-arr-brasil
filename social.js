@@ -53,17 +53,20 @@ const SOCIAL_DATA={
  }
 };
 function socialEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function socialOverview(rows){
- const available=rows.filter(p=>SOCIAL_DATA[p.id]);
- const cards=available.map(p=>{
-  const data=SOCIAL_DATA[p.id];
+function socialTable(data){
+ const rows=data.metrics.map(m=>'<tr><td>'+socialEscape(m.category)+'</td><td>'+socialEscape(m.period)+'</td><td>'+socialEscape(m.result)+'</td><td>'+socialEscape(m.women||'Não informado')+'</td><td>'+socialEscape(m.lifetime||'—')+'</td><td>'+socialEscape(m.source)+(m.note?'<small>'+socialEscape(m.note)+'</small>':'')+'</td></tr>').join('');
+ return '<div class="socialTableWrap"><table><thead><tr><th>Dimensão</th><th>Recorte</th><th>Resultado reportado</th><th>Recorte de gênero</th><th>Acumulado da vida do projeto</th><th>Fonte no relatório</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function socialOverview(){
+ const cards=Object.entries(SOCIAL_DATA).map(([id,data])=>{
   const highlights=data.metrics.slice(0,4).map(m=>'<li><b>'+socialEscape(m.category)+'</b><span>'+socialEscape(m.result)+(m.women?' · '+socialEscape(m.women):'')+'</span></li>').join('');
-  return '<article class="socialProject"><div><b>PROJETO '+socialEscape(p.id)+'</b><h3>'+socialEscape(data.name)+'</h3><small>Monitoramento: '+socialEscape(data.period)+'</small></div><ul>'+highlights+'</ul><button type="button" class="socialOpen" data-social-id="'+socialEscape(p.id)+'">Ver todos os dados sociais e fontes ↗</button></article>';
+  const project=PROJECTS.find(p=>p.id===id);
+  const url=project?project.url:'https://registry.verra.org/app/projectDetail/CCB/1653';
+  return '<article class="socialProject"><div><b>PROJETO '+socialEscape(id)+'</b><h3>'+socialEscape(data.name)+'</h3><small>Monitoramento: '+socialEscape(data.period)+'</small></div><ul>'+highlights+'</ul><details class="socialMore"><summary>Ver todos os indicadores e fontes</summary>'+socialTable(data)+'<p class="socialNote">'+socialEscape(data.basis)+'</p><a href="'+socialEscape(url)+'" target="_blank" rel="noreferrer">Abrir registro e documentos oficiais ↗</a></details></article>';
  }).join('');
- return '<div class="socialGrid">'+cards+'</div><p class="socialNote">A base comparativa reúne quatro projetos com relatórios de monitoramento consultados. Os números pertencem a períodos e definições diferentes; categorias podem se sobrepor e não devem ser somadas como pessoas únicas. Dados não desagregados por gênero permanecem identificados como tais.</p>';
+ return '<div class="socialGrid">'+cards+'</div><p class="socialNote">A amostra reúne quatro projetos com relatórios de monitoramento consultados. O painel é complementar e não acompanha os filtros do portfólio de 66 registros. Os números pertencem a períodos e definições diferentes; categorias podem se sobrepor e não devem ser somadas como pessoas únicas. Dados não desagregados por gênero permanecem identificados como tais.</p>';
 }
 function socialDetails(project){
  const data=SOCIAL_DATA[project.id];if(!data)return '';
- const rows=data.metrics.map(m=>'<tr><td>'+socialEscape(m.category)+'</td><td>'+socialEscape(m.period)+'</td><td>'+socialEscape(m.result)+'</td><td>'+socialEscape(m.women||'Não informado')+'</td><td>'+socialEscape(m.lifetime||'—')+'</td><td>'+socialEscape(m.source)+(m.note?'<small>'+socialEscape(m.note)+'</small>':'')+'</td></tr>').join('');
- return '<section class="socialDetails"><h3>Dados sociais documentados</h3><p><b>Período monitorado:</b> '+socialEscape(data.period)+'</p><div class="socialTableWrap"><table><thead><tr><th>Dimensão</th><th>Recorte</th><th>Resultado reportado</th><th>Recorte de gênero</th><th>Acumulado da vida do projeto</th><th>Fonte no relatório</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="socialNote">'+socialEscape(data.basis)+' Os relatórios são fontes documentais; métricas com definições distintas não são diretamente comparáveis entre projetos.</p><a href="'+socialEscape(project.url)+'" target="_blank" rel="noreferrer">Abrir registro e documentos oficiais ↗</a></section>';
+ return '<section class="socialDetails"><h3>Dados sociais documentados</h3><p><b>Período monitorado:</b> '+socialEscape(data.period)+'</p>'+socialTable(data)+'<p class="socialNote">'+socialEscape(data.basis)+' Os relatórios são fontes documentais; métricas com definições distintas não são diretamente comparáveis entre projetos.</p><a href="'+socialEscape(project.url)+'" target="_blank" rel="noreferrer">Abrir registro e documentos oficiais ↗</a></section>';
 }
