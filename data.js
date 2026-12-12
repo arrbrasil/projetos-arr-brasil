@@ -9,7 +9,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "5885",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5938"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5938",
+    "startDate": "2023-03-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5938/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3406",
@@ -21,7 +25,11 @@ const PROJECTS=[
     "method": "AR-AM0010 (Version NA)",
     "status": "Inactive",
     "credits": "157636",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3406"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3406",
+    "startDate": "1999-12-31",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3406/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5117",
@@ -33,7 +41,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Withdrawn",
     "credits": "114000",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5117"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5117",
+    "startDate": "2025-06-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5117/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5006",
@@ -53,7 +65,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "600 a 3.000 ha",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2021-03-02",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5006/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5837",
@@ -73,7 +89,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Sem verificação",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2026-02-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5837/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4841",
@@ -93,7 +113,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2022-12-21",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4841/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5386",
@@ -105,7 +129,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "166649",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5386"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5386",
+    "startDate": "2024-12-23",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5386/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5387",
@@ -117,7 +145,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "122326",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5387"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5387",
+    "startDate": "2024-12-23",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5387/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3447",
@@ -129,7 +161,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "48146",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3447"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3447",
+    "startDate": "2018-12-14",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3447/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5189",
@@ -141,7 +177,11 @@ const PROJECTS=[
     "method": "VM0015 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "10000",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5189"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5189",
+    "startDate": "2025-01-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5189/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5511",
@@ -153,7 +193,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Registered",
     "credits": "351328",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5511"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5511",
+    "startDate": "2022-08-18",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5511/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "6055",
@@ -165,7 +209,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "74071",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/6055"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/6055",
+    "startDate": "2024-09-24",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/6055/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4509",
@@ -185,7 +233,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2023-10-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4509/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "738",
@@ -205,7 +257,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "NA",
     "locationVerification": "SIGEF Privado - INCRA, Corredor Ecólogico",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2010-12-06",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/738/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3817",
@@ -217,7 +273,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "2949",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3817"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3817",
+    "startDate": "2022-05-09",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3817/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "1969",
@@ -237,7 +297,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Sem verificação",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2016-01-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/1969/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3727",
@@ -257,7 +321,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2021-11-18",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3727/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5318",
@@ -269,7 +337,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "66000",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5318"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5318",
+    "startDate": "2025-02-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5318/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4002",
@@ -281,7 +353,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "2135",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/4002"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4002",
+    "startDate": "2022-04-28",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4002/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4072",
@@ -301,7 +377,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "600 a 3.000 ha",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2020-01-23",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4072/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "2079",
@@ -313,7 +393,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "On Hold - see notification letter",
     "credits": "22797",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/2079"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2079",
+    "startDate": "2015-04-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/2079/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "1663",
@@ -333,7 +417,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2013-01-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/1663/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5333",
@@ -345,7 +433,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "15000",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5333"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5333",
+    "startDate": "2021-11-08",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5333/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3875",
@@ -365,7 +457,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2021-01-04",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3875/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4476",
@@ -385,7 +481,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "3.001 a 15.000 ha",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2024-03-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4476/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3299",
@@ -397,7 +497,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "On Hold - see notification letter",
     "credits": "14560",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3299"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3299",
+    "startDate": "2021-10-05",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3299/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "6035",
@@ -409,7 +513,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "162333",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/6035"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/6035",
+    "startDate": "2026-09-07",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/6035/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4005",
@@ -429,7 +537,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Sem verificação",
     "locationVerification": "Sem verificação",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2019-10-26",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4005/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5389",
@@ -441,7 +553,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Inactive",
     "credits": "62807",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5389"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5389",
+    "startDate": "2023-03-31",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5389/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "665",
@@ -461,7 +577,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "3.001 a 15.000 ha",
     "locationVerification": "Sem verificação",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "1999-11-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/665/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4137",
@@ -481,7 +601,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2021-11-03",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4137/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5993",
@@ -493,7 +617,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "13028",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5993"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5993",
+    "startDate": "2025-04-28",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5993/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3533",
@@ -505,7 +633,11 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "945",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3533"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3533",
+    "startDate": "2016-11-17",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3533/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4727",
@@ -517,7 +649,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "70883",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/4727"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4727",
+    "startDate": "2022-07-30",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4727/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4448",
@@ -537,7 +673,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2020-11-04",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4448/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3772",
@@ -557,7 +697,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Sem verificação",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2023-09-28",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3772/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3743",
@@ -581,7 +725,11 @@ const PROJECTS=[
     "registryAreaHa": "1.620",
     "registryInstanceDetails": "2 instâncias listadas pela Verra: PAI-001 — Eunápolis, Bahia (345 ha); PAI-002 — Potiraguá, Bahia (1.278 ha).",
     "registryInstanceNote": "A página pública ainda descreve as duas instâncias, mas lista um documento de 30/10/2026 com título indicando intenção de remoção de instância. A efetivação não está clara no resumo público; tratar a contagem como 2 listadas, pendente de confirmação.",
-    "registryReviewDate": "2026-12-04"
+    "registryReviewDate": "2026-12-04",
+    "startDate": "2022-10-04",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3743/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5578",
@@ -593,7 +741,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "115389",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5578"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5578",
+    "startDate": "2025-03-12",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5578/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5770",
@@ -613,7 +765,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "3.001 a 15.000 ha",
     "locationVerification": "SIGEF Privado - INCRA, Reservas Particulares do Patrimônio Natural - RPPN",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2024-08-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5770/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3713",
@@ -625,7 +781,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "1000000",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3713"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3713",
+    "startDate": "2022-10-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3713/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4430",
@@ -645,7 +805,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2023-01-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4430/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4729",
@@ -657,7 +821,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Under validation (Public comment period closed)",
     "credits": "4391",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/4729"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4729",
+    "startDate": "2020-12-11",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4729/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3822",
@@ -677,7 +845,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Sem verificação",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2023-04-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3822/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "1317",
@@ -697,7 +869,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2011-05-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/1317/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3877",
@@ -717,7 +893,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "Mais de uma propriedade",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2020-01-15",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3877/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4720",
@@ -729,7 +909,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Registration requested",
     "credits": "5403",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/4720"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4720",
+    "startDate": "2020-11-19",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4720/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5197",
@@ -741,7 +925,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "143629",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5197"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5197",
+    "startDate": "2023-07-13",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5197/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3166",
@@ -753,7 +941,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "24516",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3166"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3166",
+    "startDate": "2023-01-13",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3166/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "2553",
@@ -765,7 +957,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Pipeline listing (under development) approved",
     "credits": "7666",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/2553"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2553",
+    "startDate": "2017-09-20",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/2553/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "2359",
@@ -777,7 +973,11 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "8152",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/2359"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2359",
+    "startDate": "2021-03-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/2359/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5162",
@@ -789,7 +989,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "68697",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5162"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5162",
+    "startDate": "2023-10-10",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5162/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "2625",
@@ -801,7 +1005,11 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA), VM0042 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "18331",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/2625"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2625",
+    "startDate": "2017-05-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/2625/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4592",
@@ -813,7 +1021,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Verification approval requested",
     "credits": "687480",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/4592"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4592",
+    "startDate": "2020-09-03",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4592/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3449",
@@ -825,7 +1037,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "1779",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3449"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3449",
+    "startDate": "2019-07-22",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3449/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "2790",
@@ -837,7 +1053,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Withdrawn",
     "credits": "6840106",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/2790"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2790",
+    "startDate": "2019-07-19",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/2790/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3350",
@@ -849,7 +1069,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Verification approval requested",
     "credits": "86995",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3350"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3350",
+    "startDate": "2017-11-02",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3350/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3536",
@@ -861,7 +1085,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "197114",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3536"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3536",
+    "startDate": "2019-08-31",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3536/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5709",
@@ -881,7 +1109,11 @@ const PROJECTS=[
     "landCategory": "Unidade de Conservação de Uso Sustentável",
     "privateSize": "NA",
     "locationVerification": "Unidade de Conservação de Uso Sustentável",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2026-06-01",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5709/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "5184",
@@ -893,7 +1125,11 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "3416463",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/5184"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5184",
+    "startDate": "2024-01-17",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/5184/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "3900",
@@ -905,7 +1141,11 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "4640",
-    "url": "https://registry.verra.org/app/projectDetail/VCS/3900"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3900",
+    "startDate": "2022-11-11",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/3900/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "4993",
@@ -925,7 +1165,11 @@ const PROJECTS=[
     "landCategory": "Área Privada",
     "privateSize": "600 a 3.000 ha",
     "locationVerification": "SIGEF Privado - INCRA",
-    "locationSource": "Idesam"
+    "locationSource": "Idesam",
+    "startDate": "2023-10-28",
+    "startDateBasis": "Data de início do projeto (registro Verra)",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/verra/4993/",
+    "startDateSourceLabel": "Carbon.Supply, baseado no registro Verra"
   },
   {
     "id": "13054",
@@ -940,7 +1184,11 @@ const PROJECTS=[
     "method": "",
     "status": "Gold Standard Certified Design",
     "credits": "18",
-    "url": "https://registry.goldstandard.org/projects/details/13054"
+    "url": "https://registry.goldstandard.org/projects/details/13054",
+    "startDate": "2024-09-26",
+    "startDateBasis": "Data de início do projeto",
+    "startDateSourceUrl": "https://growgrounds.org/wp-content/uploads/GG_SCR_v2.0_after-SC-preliminary-review-compressed.pdf",
+    "startDateSourceLabel": "Relatório de consulta do projeto"
   },
   {
     "id": "13053",
@@ -955,7 +1203,11 @@ const PROJECTS=[
     "method": "",
     "status": "Gold Standard Certified Design",
     "credits": "0",
-    "url": "https://registry.goldstandard.org/projects/details/13053"
+    "url": "https://registry.goldstandard.org/projects/details/13053",
+    "startDate": "2024-09-26",
+    "startDateBasis": "Início do programa (PoA)",
+    "startDateSourceUrl": "https://www.scribd.com/document/1017075846/Ccipl-2525-Poa-Fvr-v4-0-Cc",
+    "startDateSourceLabel": "Relatório de validação do programa"
   },
   {
     "id": "11648",
@@ -971,7 +1223,11 @@ const PROJECTS=[
     "method": "",
     "status": "Gold Standard Certified Design",
     "credits": "5000",
-    "url": "https://registry.goldstandard.org/projects/details/11648"
+    "url": "https://registry.goldstandard.org/projects/details/11648",
+    "startDate": "2022-04-04",
+    "startDateBasis": "Início do período de crédito",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/goldstandard/3783/",
+    "startDateSourceLabel": "Carbon.Supply, registro Gold Standard"
   },
   {
     "id": "prj_1KA95092G1S093EM",
@@ -984,7 +1240,11 @@ const PROJECTS=[
     "status": "Certificates issued",
     "credits": "",
     "issued": "21771.53",
-    "url": "https://registry.isometric.com/project/prj_1KA95092G1S093EM"
+    "url": "https://registry.isometric.com/project/prj_1KA95092G1S093EM",
+    "startDate": "2023-03-31",
+    "startDateBasis": "Início do período de crédito",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/isometric/prj_1KA95092G1S093EM/",
+    "startDateSourceLabel": "Carbon.Supply, registro Isometric"
   },
   {
     "id": "prj_1KNSEH7NT1S052MH",
@@ -998,6 +1258,10 @@ const PROJECTS=[
     "credits": "",
     "projected": "788331 tCO₂ em 50 anos",
     "area": "2326.82 ha",
-    "url": "https://registry.isometric.com/project/prj_1KNSEH7NT1S052MH"
+    "url": "https://registry.isometric.com/project/prj_1KNSEH7NT1S052MH",
+    "startDate": "2024-04-01",
+    "startDateBasis": "Início do período de crédito",
+    "startDateSourceUrl": "https://intel.wovoka.org/p/isometric/prj_1KNSEH7NT1S052MH/",
+    "startDateSourceLabel": "Carbon.Supply, registro Isometric"
   }
 ];
