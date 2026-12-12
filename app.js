@@ -32,11 +32,13 @@ function display(key,value){
  return raw;
 }
 window.arrDisplay=display;
-function options(id,key){$(id).innerHTML='<option value="Todos">Todos</option>'+[...new Set(PROJECTS.map(x=>x[key]).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(display(key,x))+'</option>').join('')}
+function options(id,key){const values=key==='ods'?Object.keys(goalNames):[...new Set(PROJECTS.map(x=>x[key]??''))].sort((a,b)=>String(a).localeCompare(String(b),'pt-BR'));$(id).querySelector('.multiOptions').innerHTML=values.map(v=>{const label=key==='ods'?v+' · '+goalNames[v]:(v===''?'Não informado':display(key,v));return'<label><input type="checkbox" data-filter-field="'+esc(key)+'" value="'+esc(v)+'"><span>'+esc(label)+'</span></label>'}).join('')}
+function selectedValues(key){return [...document.querySelectorAll('[data-filter-field="'+key+'"]:checked')].map(input=>input.value)}
+function matchesSelected(x,key,values){if(!values.length)return true;if(key==='ods')return values.some(value=>(x.ods||[]).map(String).includes(value));const value=x[key]??'';return values.includes(String(value))}
 function count(key,n=10){const o={};filtered.forEach(x=>{const k=x[key]||'Não informado';o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function groupName(status){const s=(status||'').toLowerCase();if(s==='registered'||s.includes('certified project')||s.includes('certificates issued'))return'Registrado, certificado ou emitido';if(s.includes('withdraw')||s.includes('reject')||s.includes('inactive')||s.includes('on hold')||s.includes('denied'))return'Interrompido ou não aprovado';if(s.includes('validation')||s.includes('approval requested')||s.includes('registration requested')||s.includes('certified design'))return'Em validação ou aprovação';if(s.includes('pipeline')||s==='listed')return'Em desenvolvimento';return'Outras situações'}
 function grouped(){const o={};filtered.forEach(x=>{const g=groupName(x.status);o[g]=(o[g]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])}
-function applyDrill(label,test){drill={label,test};page=1;render();if(window.showDashboardTab)window.showDashboardTab('projetos');document.getElementById('projetos').scrollIntoView({behavior:'smooth',block:'start'})}
+function applyDrill(label,test){drill={label,test};page=1;render();if(window.setDashboardSection)window.setDashboardSection('projetos',true)}
 function bars(id,data,color='#1f7a59',makeTest=null,formatLabel=value=>value){const max=Math.max(...data.map(x=>x[1]),1);$(id).innerHTML=data.map((x,n)=>{const shown=formatLabel(x[0]);return'<button class="bar chartButton" data-n="'+n+'" title="Ver projetos deste grupo"><div class="barMeta"><span title="'+esc(shown)+'">'+esc(shown)+'</span><b>'+fmt(x[1])+'</b></div><div class="track"><i style="width:'+(x[1]/max*100)+'%;background:'+color+'"></i></div></button>'}).join('')||'<p class="empty">Nenhum dado no recorte.</p>';if(makeTest)$(id).querySelectorAll('.chartButton').forEach(b=>b.onclick=()=>{const raw=data[+b.dataset.n][0];applyDrill(formatLabel(raw),makeTest(raw))})}
 function timeline(rows){
  const years=PROJECTS.map(x=>Number(String(x.startDate||'').slice(0,4))).filter(Number.isFinite);
@@ -51,11 +53,11 @@ function timeline(rows){
 function quality(id,items){$(id).innerHTML='<div class="qualityGrid">'+items.map(x=>'<article><strong>'+fmt(x[1])+'</strong><span>'+esc(x[0])+'</span><small>'+Math.round(x[1]/Math.max(filtered.length,1)*100)+'% do recorte</small></article>').join('')+'</div>'}
 function render(){
  const q=$('q').value.toLowerCase().trim();
- filtered=PROJECTS.filter(x=>fields.every(k=>$(k).value==='Todos'||(k==='ods'?x.ods.includes(Number($(k).value)):x[k]===$(k).value))&&(!q||[x.id,x.name,x.developer,x.state,x.idesamState,x.municipality,x.mapPlaces].some(v=>(v||'').toLowerCase().includes(q)))&&(!drill||drill.test(x)));
+ filtered=PROJECTS.filter(x=>fields.every(k=>matchesSelected(x,k,selectedValues(k)))&&(!q||[x.id,x.name,x.developer,x.state,x.idesamState,x.municipality,x.mapPlaces].some(v=>(v||'').toLowerCase().includes(q)))&&(!drill||drill.test(x)));
  const pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages);
  coverage(filtered);$('total').textContent=fmt(filtered.length);
  $('credits').textContent=compact(filtered.reduce((a,x)=>a+(Number(x.credits)||0),0))+' tCO₂e';
- const activeCount=fields.filter(id=>$(id).value!=='Todos').length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} ${activeCount===1?'filtro ativo':'filtros ativos'} · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;
+ const activeCount=fields.filter(id=>selectedValues(id).length>0).length+(q?1:0);$('filterSummary').textContent=activeCount?`${activeCount} ${activeCount===1?'filtro ativo':'filtros ativos'} · ${fmt(filtered.length)} projetos`:`${fmt(filtered.length)} projetos · sem filtros aplicados`;document.querySelectorAll('.multiFilter').forEach(d=>{const n=selectedValues(d.dataset.field).length;d.querySelector('summary small').textContent=n?`${n} selecionado${n===1?'':'s'}`:'Todos'});
  bars('registries',count('registry'),'#1f7a59',v=>x=>x.registry===v);bars('groupedStatuses',grouped(),'#d29a45',v=>x=>groupName(x.status)===v);bars('statuses',count('status',20),'#d29a45',v=>x=>(x.status||'Não informado')===v,v=>display('status',v));
  bars('categories',count('category',10),'#397f68',v=>x=>(x.category||'Não informado')===v,v=>display('category',v));bars('methods',count('method',10),'#8d6d38',v=>x=>(x.method||'Não informado')===v,v=>display('method',v));bars('developers',count('developer',10),'#55766b',v=>x=>(x.developer||'Não informado')===v);
  bars('states',count('state',12),'#1f7a59',v=>x=>(x.state||'Não informado')===v,v=>display('state',v));
@@ -79,8 +81,9 @@ function detail(x){
  $('detailGrid').innerHTML=socialDetails(x)+goalDetails(x)+primary.map(card).join('')+sourceCard+(extra.length?'<details class="detailMore"><summary>Outras informações do projeto</summary><div class="detailGrid detailExtra">'+extra.map(card).join('')+'</div></details>':'');
  $('detailLink').href=x.url;$('detailLink').textContent=`Abrir registro oficial no ${x.registry} ↗`;$('detail').showModal()
 }
-options('geo','geo');options('evidence','evidence');for(const [n,name] of Object.entries(goalNames))$('ods').add(new Option(n+' · '+name,n));options('registry','registry');options('status','status');options('category','category');options('method','method');options('state','state');
-[...fields,'q'].forEach(id=>$(id).oninput=()=>{page=1;render()});
-$('clear').onclick=()=>{fields.forEach(x=>$(x).value='Todos');$('q').value='';drill=null;page=1;render()};
+for(const field of fields)options(field,field);
+document.querySelectorAll('[data-filter-field]').forEach(input=>input.addEventListener('change',()=>{page=1;render()}));
+$('q').oninput=()=>{page=1;render()};
+$('clear').onclick=()=>{document.querySelectorAll('[data-filter-field]').forEach(input=>input.checked=false);$('q').value='';drill=null;page=1;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};document.querySelector('.x').onclick=()=>$('detail').close();render();
 
