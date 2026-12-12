@@ -9,7 +9,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "5885",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5938"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5938"
   },
   {
     "id": "3406",
@@ -21,7 +21,7 @@ const PROJECTS=[
     "method": "AR-AM0010 (Version NA)",
     "status": "Inactive",
     "credits": "157636",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3406"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3406"
   },
   {
     "id": "5117",
@@ -33,7 +33,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Withdrawn",
     "credits": "114000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5117"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5117"
   },
   {
     "id": "5006",
@@ -45,7 +45,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "56394",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5006",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5006",
     "idesamState": "BA",
     "municipality": "Camamu",
     "projectAreaHa": "24.082,24",
@@ -65,7 +65,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "300000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5837",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5837",
     "idesamState": "AM",
     "municipality": "Tapauá",
     "projectAreaHa": "33.550,00",
@@ -85,7 +85,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "10870",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4841",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4841",
     "idesamState": "SP",
     "municipality": "Promissão",
     "projectAreaHa": "2.000,00",
@@ -105,7 +105,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "166649",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5386"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5386"
   },
   {
     "id": "5387",
@@ -117,7 +117,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "122326",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5387"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5387"
   },
   {
     "id": "3447",
@@ -129,7 +129,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "48146",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3447"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3447"
   },
   {
     "id": "5189",
@@ -141,7 +141,7 @@ const PROJECTS=[
     "method": "VM0015 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "10000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5189"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5189"
   },
   {
     "id": "5511",
@@ -153,7 +153,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Registered",
     "credits": "351328",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5511"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5511"
   },
   {
     "id": "6055",
@@ -165,7 +165,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "74071",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/6055"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/6055"
   },
   {
     "id": "4509",
@@ -177,7 +177,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "42396",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4509",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4509",
     "idesamState": "SP",
     "municipality": "Vale do Paraíba",
     "projectAreaHa": "4.000,00",
@@ -197,7 +197,7 @@ const PROJECTS=[
     "method": "AR-AMS0001 (Version NA)",
     "status": "Registered",
     "credits": "6870",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/738",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/738",
     "idesamState": "MS",
     "municipality": "Costa Rica",
     "projectAreaHa": "588,90",
@@ -217,7 +217,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "2949",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3817"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3817"
   },
   {
     "id": "1969",
@@ -229,7 +229,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Withdrawn",
     "credits": "516780",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/1969",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/1969",
     "idesamState": "PA",
     "municipality": "Paragominas",
     "projectAreaHa": "39.150,00",
@@ -249,7 +249,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "584276",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3727",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3727",
     "idesamState": "SP",
     "municipality": "Presidente Prudente",
     "projectAreaHa": "1.927,13",
@@ -269,7 +269,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "66000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5318"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5318"
   },
   {
     "id": "4002",
@@ -281,7 +281,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "2135",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4002"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4002"
   },
   {
     "id": "4072",
@@ -293,7 +293,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Registered",
     "credits": "21424",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4072",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4072",
     "idesamState": "MG",
     "municipality": "Ponto dos Volantes",
     "projectAreaHa": "293,13",
@@ -313,7 +313,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "On Hold - see notification letter",
     "credits": "22797",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/2079"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2079"
   },
   {
     "id": "1663",
@@ -325,7 +325,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "On Hold - see notification letter",
     "credits": "19380",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/1663",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/1663",
     "idesamState": "MS",
     "municipality": "Campo Grande",
     "projectAreaHa": "286,94",
@@ -345,7 +345,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "15000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5333"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5333"
   },
   {
     "id": "3875",
@@ -357,7 +357,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Rejected by Administrator",
     "credits": "1358351",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3875",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3875",
     "idesamState": "MS",
     "municipality": "Três Lagoas",
     "projectAreaHa": "32.226,25",
@@ -377,7 +377,7 @@ const PROJECTS=[
     "method": "Methodology Under Development (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "174095",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4476",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4476",
     "idesamState": "BA",
     "municipality": "Mascote",
     "projectAreaHa": "",
@@ -397,7 +397,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "On Hold - see notification letter",
     "credits": "14560",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3299"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3299"
   },
   {
     "id": "6035",
@@ -409,7 +409,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "162333",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/6035"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/6035"
   },
   {
     "id": "4005",
@@ -421,7 +421,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Rejected by Administrator",
     "credits": "2000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4005",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4005",
     "idesamState": "MG",
     "municipality": "Patos de Minas",
     "projectAreaHa": "8.200,00",
@@ -441,7 +441,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Inactive",
     "credits": "62807",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5389"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5389"
   },
   {
     "id": "665",
@@ -453,7 +453,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Registered",
     "credits": "15512",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/665",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/665",
     "idesamState": "MT",
     "municipality": "Cotriguaçu",
     "projectAreaHa": "1.096,25",
@@ -473,7 +473,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version 3.1)",
     "status": "Registered",
     "credits": "5212",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4137",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4137",
     "idesamState": "PA",
     "municipality": "Presidente Olegário",
     "projectAreaHa": "573,50",
@@ -493,7 +493,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "13028",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5993"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5993"
   },
   {
     "id": "3533",
@@ -505,7 +505,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "945",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3533"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3533"
   },
   {
     "id": "4727",
@@ -517,7 +517,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "70883",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4727"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4727"
   },
   {
     "id": "4448",
@@ -529,7 +529,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Registered",
     "credits": "204",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4448",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4448",
     "idesamState": "MS",
     "municipality": "Camapuã",
     "projectAreaHa": "135,00",
@@ -549,7 +549,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "1062800",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3772",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3772",
     "idesamState": "PA",
     "municipality": "Rondon do Pará",
     "projectAreaHa": "8.826,16",
@@ -569,7 +569,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "487419",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3743",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3743",
     "idesamState": "BA",
     "municipality": "Eunápolis",
     "projectAreaHa": "1.565,00",
@@ -593,7 +593,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "115389",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5578"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5578"
   },
   {
     "id": "5770",
@@ -605,7 +605,7 @@ const PROJECTS=[
     "method": "VM0048 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "79560",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5770",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5770",
     "idesamState": "MG",
     "municipality": "Januária",
     "projectAreaHa": "165,00",
@@ -625,7 +625,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "1000000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3713"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3713"
   },
   {
     "id": "4430",
@@ -637,7 +637,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Registered",
     "credits": "239",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4430",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4430",
     "idesamState": "MS",
     "municipality": "Porto Murtinho",
     "projectAreaHa": "30,66",
@@ -657,7 +657,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Under validation (Public comment period closed)",
     "credits": "4391",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4729"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4729"
   },
   {
     "id": "3822",
@@ -669,7 +669,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Withdrawn",
     "credits": "2026",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3822",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3822",
     "idesamState": "PR",
     "municipality": "Pitanga",
     "projectAreaHa": "323,08",
@@ -689,7 +689,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Registered",
     "credits": "1636",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/1317",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/1317",
     "idesamState": "BA",
     "municipality": "Igrapiúna",
     "projectAreaHa": "101,82",
@@ -709,7 +709,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registration requested",
     "credits": "29719",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3877",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3877",
     "idesamState": "MT",
     "municipality": "Nova Mutum",
     "projectAreaHa": "4.299,65",
@@ -729,7 +729,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Registration requested",
     "credits": "5403",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4720"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4720"
   },
   {
     "id": "5197",
@@ -741,7 +741,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "143629",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5197"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5197"
   },
   {
     "id": "3166",
@@ -753,7 +753,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Registered",
     "credits": "24516",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3166"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3166"
   },
   {
     "id": "2553",
@@ -765,7 +765,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Pipeline listing (under development) approved",
     "credits": "7666",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/2553"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2553"
   },
   {
     "id": "2359",
@@ -777,7 +777,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "8152",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/2359"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2359"
   },
   {
     "id": "5162",
@@ -789,7 +789,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "68697",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5162"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5162"
   },
   {
     "id": "2625",
@@ -801,7 +801,7 @@ const PROJECTS=[
     "method": "AR-AMS0007 (Version NA), VM0042 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "18331",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/2625"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2625"
   },
   {
     "id": "4592",
@@ -813,7 +813,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version 2)",
     "status": "Verification approval requested",
     "credits": "687480",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4592"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4592"
   },
   {
     "id": "3449",
@@ -825,7 +825,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "1779",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3449"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3449"
   },
   {
     "id": "2790",
@@ -837,7 +837,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Withdrawn",
     "credits": "6840106",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/2790"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/2790"
   },
   {
     "id": "3350",
@@ -849,7 +849,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Verification approval requested",
     "credits": "86995",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3350"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3350"
   },
   {
     "id": "3536",
@@ -861,7 +861,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "197114",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3536"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3536"
   },
   {
     "id": "5709",
@@ -873,7 +873,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "76000",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5709",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5709",
     "idesamState": "PA",
     "municipality": "Altamira",
     "projectAreaHa": "10,37",
@@ -893,7 +893,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Under validation (Public comment period closed)",
     "credits": "3416463",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/5184"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/5184"
   },
   {
     "id": "3900",
@@ -905,7 +905,7 @@ const PROJECTS=[
     "method": "AR-ACM0003 (Version NA)",
     "status": "Pipeline listing requested (under development)",
     "credits": "4640",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/3900"
+    "url": "https://registry.verra.org/app/projectDetail/VCS/3900"
   },
   {
     "id": "4993",
@@ -917,7 +917,7 @@ const PROJECTS=[
     "method": "VM0047 (Version NA)",
     "status": "Pipeline listing (under development) approved",
     "credits": "53240",
-    "url": "https://registry.verra.org/verra/public/projectDetails/VCS/4993",
+    "url": "https://registry.verra.org/app/projectDetail/VCS/4993",
     "idesamState": "RJ",
     "municipality": "Rio Claro",
     "projectAreaHa": "5.000,00",
