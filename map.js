@@ -1,5 +1,9 @@
-let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,DOCUMENT_MARKERS=null,BASE_LAYER=null,BIOMES_LAYER=null,MAP_BASELAYERS={},ACTIVE_PROJECT_ID='';
+let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,DOCUMENT_MARKERS=null,BASE_LAYER=null,BIOMES_LAYER=null,MAP_BASELAYERS={},ACTIVE_PROJECT_ID='',MAPBIOMAS_LAYER=null,MAPBIOMAS_TIMER=null,MAPBIOMAS_SEQUENCE=0,MAPBIOMAS_REQUEST_KEY='';
 const DETAIL_CACHE=new Map();
+const MAPBIOMAS_PRODUCTS={
+ coverage:{label:'Uso e cobertura',min:1985,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage_coverage-30m-droufo_mask-9be7bb-uroxhd',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,25,33,31]},
+ secondary:{label:'Vegetação secundária',min:1987,subthemeKey:'secondary-vegetation-copy-t41ydh_consolidada-hy4k1a',legendKey:'secondary-vegetation-wqxz3s',pixelValues:[3]}
+};
 const MAP_PROJECTS=()=>PROJECTS;
 function mapEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function projectById(id){return PROJECTS.find(p=>String(p.id)===String(id))}
@@ -86,6 +90,46 @@ function refreshProjectList(rows){
  select.innerHTML='<option value="">Selecione por nome ou ID…</option>'+rows.filter(p=>ids.has(String(p.id))).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR')).map(p=>{const f=OVERVIEW_DATA.features.find(x=>featureId(x)===String(p.id)),kind=p.geo;return `<option value="${mapEsc(p.id)}">[${kind}] ${mapEsc(p.id)} — ${mapEsc(p.name)}</option>`}).join('');
  select.value=ACTIVE_PROJECT_ID;
 }
+function mapbiomasStatus(text){const el=document.getElementById('mapbiomasStatus');if(el)el.textContent=text}
+function stopMapbiomasAnimation(){if(MAPBIOMAS_TIMER){clearInterval(MAPBIOMAS_TIMER);MAPBIOMAS_TIMER=null}const button=document.getElementById('mapbiomasPlay');if(button)button.textContent='▶ Animar série'}
+async function refreshMapbiomasLayer(){
+ const visible=document.getElementById('mapbiomasVisible'),productSelect=document.getElementById('mapbiomasProduct'),yearInput=document.getElementById('mapbiomasYear');
+ if(!ARR_MAP||!visible||!productSelect||!yearInput)return;
+ if(!visible.checked){if(MAPBIOMAS_LAYER){ARR_MAP.removeLayer(MAPBIOMAS_LAYER);MAPBIOMAS_LAYER=null}MAPBIOMAS_REQUEST_KEY='';mapbiomasStatus('Camada MapBiomas ocultada');return}
+ const product=MAPBIOMAS_PRODUCTS[productSelect.value]||MAPBIOMAS_PRODUCTS.coverage,year=Number(yearInput.value),key=productSelect.value+':'+year;
+ if(MAPBIOMAS_LAYER&&MAPBIOMAS_REQUEST_KEY===key){if(!ARR_MAP.hasLayer(MAPBIOMAS_LAYER))MAPBIOMAS_LAYER.addTo(ARR_MAP);return}
+ const request=++MAPBIOMAS_SEQUENCE;mapbiomasStatus('Carregando '+product.label+' · '+year+'…');
+ const params=new URLSearchParams({subthemeKey:product.subthemeKey,legendKey:product.legendKey,year:String(year)});
+ product.pixelValues.forEach(value=>params.append('pixelValue',String(value)));
+ try{
+  const response=await fetch('https://prd.plataforma.mapbiomas.org/api/v1/brazil/maps/map?'+params.toString(),{headers:{'Accept':'application/json','tenant-id':'mapbiomas'},mode:'cors',cache:'no-store'});
+  if(!response.ok)throw new Error('MapBiomas indisponível ('+response.status+')');
+  const result=await response.json();if(request!==MAPBIOMAS_SEQUENCE)return;
+  if(!result.url)throw new Error('O serviço não retornou os tiles do mapa');
+  if(MAPBIOMAS_LAYER)ARR_MAP.removeLayer(MAPBIOMAS_LAYER);
+  MAPBIOMAS_LAYER=L.tileLayer(result.url,{pane:'mapbiomasPane',opacity:.72,maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'MapBiomas Brasil, Coleção 11'});
+  MAPBIOMAS_LAYER.addTo(ARR_MAP);MAPBIOMAS_REQUEST_KEY=key;
+  mapbiomasStatus('MapBiomas Brasil · Coleção 11 · '+product.label+' · '+year+(ACTIVE_PROJECT_ID?' · limite do projeto sobreposto':''));
+ }catch(error){if(request!==MAPBIOMAS_SEQUENCE)return;mapbiomasStatus('Não foi possível carregar a camada MapBiomas. Tente novamente.');console.error(error)}
+}
+function setupMapbiomasControls(){
+ const product=document.getElementById('mapbiomasProduct'),year=document.getElementById('mapbiomasYear'),yearValue=document.getElementById('mapbiomasYearValue'),visible=document.getElementById('mapbiomasVisible'),play=document.getElementById('mapbiomasPlay');
+ if(!product||!year||!yearValue||!visible||!play)return;
+ const syncYear=()=>{const spec=MAPBIOMAS_PRODUCTS[product.value]||MAPBIOMAS_PRODUCTS.coverage;year.min=String(spec.min);year.max='2025';if(Number(year.value)<spec.min)year.value=String(spec.min);yearValue.value=year.value;yearValue.textContent=year.value};
+ product.addEventListener('change',()=>{syncYear();refreshMapbiomasLayer()});
+ year.addEventListener('input',()=>{yearValue.value=year.value;yearValue.textContent=year.value});
+ year.addEventListener('change',refreshMapbiomasLayer);
+ visible.addEventListener('change',()=>{if(!visible.checked)stopMapbiomasAnimation();refreshMapbiomasLayer()});
+ play.addEventListener('click',()=>{
+  if(MAPBIOMAS_TIMER){stopMapbiomasAnimation();return}
+  visible.checked=true;refreshMapbiomasLayer();play.textContent='Ⅱ Pausar';
+  MAPBIOMAS_TIMER=setInterval(()=>{
+   const next=Number(year.value)>=Number(year.max)?Number(year.min):Number(year.value)+1;
+   year.value=String(next);yearValue.value=year.value;yearValue.textContent=year.value;refreshMapbiomasLayer();
+  },2400);
+ });
+ syncYear();refreshMapbiomasLayer();
+}
 function setupMapControls(){
  const select=$('mapProjectSearch');
  $('account').onchange=()=>selectMapProject(ACTIVE_PROJECT_ID,true);
@@ -96,11 +140,12 @@ function setupMapControls(){
  const basemap=document.getElementById('mapBasemap');basemap.onchange=()=>{if(BASE_LAYER)ARR_MAP.removeLayer(BASE_LAYER);BASE_LAYER=MAP_BASELAYERS[basemap.value]||MAP_BASELAYERS.street;BASE_LAYER.addTo(ARR_MAP)};
  document.getElementById('layerBiomes').onchange=e=>e.target.checked?BIOMES_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(BIOMES_LAYER);
  document.getElementById('brazilMap').addEventListener('click',event=>{const btn=event.target.closest('[data-project-detail]');if(btn){const p=projectById(btn.dataset.projectDetail);if(p)detail(p)}});
+ setupMapbiomasControls();
 }
 function refreshVisibleMap(){if(!ARR_MAP)return;setTimeout(()=>{ARR_MAP.invalidateSize(true);if(!ACTIVE_PROJECT_ID)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15],animate:false})},80)}
 async function initMap(){
  if(typeof L==='undefined'){setMapStatus('Não foi possível carregar o componente do mapa.','error');return}
- ARR_MAP=L.map('brazilMap',{zoomControl:true,preferCanvas:true,minZoom:3,maxZoom:19,worldCopyJump:false});const zoomIn=document.querySelector('.leaflet-control-zoom-in'),zoomOut=document.querySelector('.leaflet-control-zoom-out');if(zoomIn){zoomIn.title='Aumentar zoom';zoomIn.setAttribute('aria-label','Aumentar zoom')}if(zoomOut){zoomOut.title='Diminuir zoom';zoomOut.setAttribute('aria-label','Diminuir zoom')}ARR_MAP.createPane('biomesPane');ARR_MAP.getPane('biomesPane').style.zIndex=350;ARR_MAP.createPane('selectedProjectPane');ARR_MAP.getPane('selectedProjectPane').style.zIndex=390;
+ ARR_MAP=L.map('brazilMap',{zoomControl:true,preferCanvas:true,minZoom:3,maxZoom:19,worldCopyJump:false});const zoomIn=document.querySelector('.leaflet-control-zoom-in'),zoomOut=document.querySelector('.leaflet-control-zoom-out');if(zoomIn){zoomIn.title='Aumentar zoom';zoomIn.setAttribute('aria-label','Aumentar zoom')}if(zoomOut){zoomOut.title='Diminuir zoom';zoomOut.setAttribute('aria-label','Diminuir zoom')}ARR_MAP.createPane('biomesPane');ARR_MAP.getPane('biomesPane').style.zIndex=350;ARR_MAP.createPane('mapbiomasPane');ARR_MAP.getPane('mapbiomasPane').style.zIndex=365;ARR_MAP.createPane('selectedProjectPane');ARR_MAP.getPane('selectedProjectPane').style.zIndex=390;
  MAP_BASELAYERS={
   street:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'© OpenStreetMap contributors'}),
   relief:L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:13,updateWhenIdle:true,keepBuffer:2,attribution:'Relevo: Esri, USGS'}),
