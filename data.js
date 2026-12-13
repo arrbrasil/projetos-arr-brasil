@@ -2057,7 +2057,7 @@ const PROJECTS=[
     "creditsIssued": 2572210,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro cancelado; histórico de validação não determinado",
+    "validationStatus": "Validação e emissão anteriores comprovadas; registro atualmente cancelado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "creditsRetired": 2572210,
     "sourceDataDate": "2026-12-07"
@@ -2086,7 +2086,7 @@ const PROJECTS=[
     "creditsIssued": 5188727,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "creditsRetired": 30000,
     "sourceDataDate": "2026-12-07"
@@ -2171,7 +2171,7 @@ const PROJECTS=[
     "creditsIssued": 978,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "sourceDataDate": "2026-12-07"
   },
@@ -2199,7 +2199,7 @@ const PROJECTS=[
     "creditsIssued": 5357,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "sourceDataDate": "2026-12-07"
   },
@@ -2227,7 +2227,7 @@ const PROJECTS=[
     "creditsIssued": 130354,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "sourceDataDate": "2026-12-07"
   },
@@ -2312,7 +2312,7 @@ const PROJECTS=[
     "creditsIssued": 3800754,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "creditsRetired": 3429,
     "sourceDataDate": "2026-12-07"
@@ -2341,7 +2341,7 @@ const PROJECTS=[
     "creditsIssued": 5696351,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "sourceDataDate": "2026-12-07"
   },
@@ -2369,7 +2369,7 @@ const PROJECTS=[
     "creditsIssued": 0,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Nenhuma emissão ou evidência de verificação localizada na fonte consultada",
     "creditsRetired": 0,
     "sourceDataDate": "2026-12-07"
@@ -2398,7 +2398,7 @@ const PROJECTS=[
     "creditsIssued": 37,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "creditsRetired": 26,
     "sourceDataDate": "2026-12-07"
@@ -2514,7 +2514,7 @@ const PROJECTS=[
     "creditsIssued": 2829681,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Há créditos emitidos; ao menos um ciclo de verificação e emissão ocorreu",
     "creditsRetired": 0,
     "sourceDataDate": "2026-12-07"
@@ -2572,7 +2572,7 @@ const PROJECTS=[
     "creditsIssued": 0,
     "expectedAnnualTco2e": null,
     "expectedAnnualBasis": "Não informado na fonte consultada",
-    "validationStatus": "Registro ativo; etapa de validação não detalhada na fonte compilada",
+    "validationStatus": "Validação concluída; projeto registrado",
     "verificationStatus": "Nenhuma emissão ou evidência de verificação localizada na fonte consultada",
     "sourceDataDate": "2026-12-07"
   },
