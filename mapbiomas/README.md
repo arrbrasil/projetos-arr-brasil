@@ -27,6 +27,7 @@ Os limites disponíveis identificam áreas/limites informados nos documentos do 
 ## Fontes
 
 - MapBiomas Brasil, Cobertura 30 m, Coleção 11: https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/
+- MapBiomas Brasil, Vegetação Secundária anual, Coleção 11: https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/vegetacao-secundaria/anual/
 - Assets públicos no Google Earth Engine: https://brasil.mapbiomas.org/downloads/assets-no-google-earth-engine/
 - Toolkit oficial MapBiomas para visualização, recorte e exportação: https://github.com/mapbiomas/user-toolkit
 - Toolkit oficial de desmatamento e vegetação secundária: https://code.earthengine.google.com/?scriptPath=users%2Fmapbiomas%2Fuser-toolkit%3Amapbiomas-user-toolkit-deforestation-regeneration
