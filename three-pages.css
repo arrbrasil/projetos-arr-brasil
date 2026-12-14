@@ -1,0 +1,89 @@
+/* Layout em três páginas: mapa, panorama e registros */
+.exploreWorkspace.appPages{display:block;height:auto;min-height:0;max-height:none}
+.appPage[hidden]{display:none!important}
+.pageNav a[aria-current=page]{background:#e9f3e6;color:#17643f}
+.mapPageGrid{
+ display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);
+ gap:14px;height:calc(100dvh - 160px);min-height:540px;max-height:900px
+}
+.mapPageGrid>.dashboardSidebar{
+ position:relative;top:auto;height:100%;max-height:100%;min-height:0;
+ overflow:auto;padding:16px;border:1px solid #e0e9e2;border-radius:15px;
+ background:#fff;box-shadow:0 4px 18px #17382e0b
+}
+.mapPageGrid .dashboardSidebarTitle h2{font-size:21px}
+.mapPageGrid .dashboardSidebarTitle p{font-size:12px}
+.mapPageGrid .filterTools{display:flex;flex-direction:column;gap:9px}
+.mapPageGrid .filterTools>.filterPanel{width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.mapPageGrid .filterTools>.filterPanel>summary{min-height:40px;padding:9px 0;border-block:1px solid #e9efea;font-size:12px}
+.mapPageGrid .filterPanel>summary small{display:block;font-size:10px}
+.mapPageGrid .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:12px 0}
+.mapPageGrid .filters>.search{grid-column:auto}
+.mapPageGrid .filters label{min-width:0;font-size:10px}
+.mapPageGrid .filters input:not([type=checkbox]),
+.mapPageGrid .multiFilter>summary,
+.mapPageGrid .filterTools>button#clear{width:100%;height:40px;min-height:40px;box-sizing:border-box}
+.mapPageGrid .filters input:not([type=checkbox]){padding:0 10px;border:1px solid #dce6df;border-radius:9px;background:#fff;font-size:12px}
+.mapPageGrid .multiFilter>summary{padding:0 10px;border-radius:9px;background:#fbfdfb;font-size:11px}
+.mapPageGrid .multiFilter>summary small{font-size:10px}
+.mapPageGrid .advancedFilters>summary{min-height:40px;padding:0 10px;border-radius:9px;font-size:11px}
+.mapPageGrid .filterTools>button#clear{padding:0 10px;border:1px solid #d8e4dd;border-radius:9px;background:#e9f3e6;color:#17643f;font-size:11px;font-weight:700}
+.mapPageGrid #drillChip{margin-top:3px}
+.mapPageGrid .mapPanel{
+ display:flex;flex-direction:column;height:100%;min-height:0;margin:0;padding:13px;
+ overflow:hidden;border:1px solid #e0e9e2;border-radius:16px;background:#fff;
+ box-shadow:0 4px 18px #17382e0b
+}
+.mapPageGrid .mapHeading{margin-bottom:9px}
+.mapPageGrid .mapHeading h2{font-size:19px}
+.mapPageGrid .mapWorkspace{flex:1;height:auto;min-height:0;max-height:none;margin:0;border:0;border-radius:12px;overflow:hidden}
+.mapPageGrid .mapCanvas{height:100%;min-height:0}
+.mapPageGrid .mapLegend{justify-content:flex-start;gap:8px;padding:8px 2px 0;font-size:9px}
+.mapPageGrid .mapSource{flex-basis:100%;margin:0}
+.dashboardPage,.dataPage{max-width:1500px;margin:0 auto;padding:2px 0 20px}
+.dashboardPage .dashboardTop{
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ margin:0 0 14px;padding:18px 20px;border:1px solid #e1eae2;border-radius:15px;
+ background:#fff;box-shadow:0 3px 14px #17382e09
+}
+.dashboardPage .dashboardHeading h2{font-size:24px}
+.dashboardPage .dashboardHeading p{font-size:12px}
+.dashboardPage .headerStats{display:grid;grid-template-columns:repeat(3,minmax(135px,1fr));gap:9px}
+.dashboardPage .headerStats>div{min-width:0}
+.panoramaSection{margin:0}
+.panoramaSection .sectionHeading{margin:5px 0 12px}
+.panoramaSection>.charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.panoramaSection .panel{min-width:0;border-radius:14px}
+.panoramaSection .timelineChart{min-width:680px}
+.dataPage{display:grid;gap:14px}
+.dataPage>.dataSection,.dataPage>#fontes,.dataPage>.dashboardMore{margin:0}
+.dataPage .charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dataPage .tablePanel{border-radius:14px}
+.dataPage .dashboardMore{padding:0;border:1px solid #e0e9e2;border-radius:13px;background:#fff}
+.dataPage .dashboardMore>summary{padding:13px 16px;font-size:13px}
+.dataPage .dashboardMore[open]{padding-bottom:8px}
+.dataPage .dashboardMore[open]>.charts,.dataPage .dashboardMore[open]>.socialPanel{margin:10px}
+.dataPage #fontes{padding:15px 18px;border-radius:13px}
+@media(max-width:1040px){
+ .mapPageGrid{grid-template-columns:minmax(235px,290px) minmax(0,1fr);gap:10px}
+ .dashboardPage .dashboardTop{align-items:flex-start;flex-direction:column}
+ .dashboardPage .headerStats{width:100%}
+}
+@media(max-width:760px){
+ .mapPageGrid{grid-template-columns:1fr;height:auto;max-height:none;min-height:0}
+ .mapPageGrid>.dashboardSidebar{height:auto;max-height:none;overflow:visible}
+ .mapPageGrid .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapPageGrid .filters>.search,.mapPageGrid .advancedFilters{grid-column:1/-1}
+ .mapPageGrid .mapPanel{height:64vh;min-height:440px}
+ .panoramaSection>.charts,.dataPage .charts{grid-template-columns:1fr}
+ .dashboardPage .headerStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ .mapPageGrid{gap:10px}
+ .mapPageGrid .filters{grid-template-columns:1fr}
+ .mapPageGrid .filters>.search,.mapPageGrid .advancedFilters{grid-column:auto}
+ .mapPageGrid .mapPanel{height:60vh;min-height:400px;padding:9px}
+ .dashboardPage .dashboardTop{padding:14px}
+ .dashboardPage .headerStats{grid-template-columns:1fr 1fr}
+ .dashboardPage .headerStats>div:first-child{grid-column:1/-1}
+}
