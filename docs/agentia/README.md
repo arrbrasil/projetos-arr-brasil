@@ -8,7 +8,7 @@ O branch prepara um chatbox para responder perguntas em linguagem natural sobre 
 
 O chatbox, o Worker e o script de ingestão foram adicionados ao branch de revisão. O chat ainda não está ativo: falta configurar chave e File Search Store gratuitos, apontar `chat-config.js` à URL do Worker e indexar documentos conferidos. Nenhum documento foi enviado ao Gemini.
 
-O inventário inicial foi gerado a partir de `data.js`. No snapshot consultado havia 88 registros e seis famílias por registro, totalizando 528 slots, todos pendentes de busca/aplicabilidade. Um link cadastral não conta como documento localizado.
+O inventário inicial foi gerado a partir de `data.js`: 88 registros e seis famílias por registro (528 slots). O levantamento encontrou páginas públicas e listas de arquivos, mas não equivale a acervo completo nem a download dos documentos. Até 15/12/2026, 69 links de arquivos foram vistos em sete páginas SocialCarbon; para 20 projetos Verra, um índice secundário listou 98 nomes de arquivo, ainda sem validação dos links no registro oficial. Consulte `fontes_documentais_por_projeto.csv`, `fontes_documentais_socialcarbon.csv` e `documentos_verra_listados_terceiro.csv`. Os demais registros/famílias permanecem pendentes de verificação; itens não listados não são tratados como inexistentes.
 
 ## Custo e dados
 
