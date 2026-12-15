@@ -115,7 +115,7 @@ async function refreshMapbiomasLayer(){
 function setupMapbiomasControls(){
  const product=document.getElementById('mapbiomasProduct'),year=document.getElementById('mapbiomasYear'),yearValue=document.getElementById('mapbiomasYearValue'),visible=document.getElementById('mapbiomasVisible'),play=document.getElementById('mapbiomasPlay');
  if(!product||!year||!yearValue||!visible||!play)return;
- const syncYear=()=>{const spec=MAPBIOMAS_PRODUCTS[product.value]||MAPBIOMAS_PRODUCTS.coverage;year.min=String(spec.min);year.max='2025';if(Number(year.value)<spec.min)year.value=String(spec.min);yearValue.value=year.value;yearValue.textContent=year.value};
+ const syncYear=()=>{const spec=MAPBIOMAS_PRODUCTS[product.value]||MAPBIOMAS_PRODUCTS.coverage;year.min=String(spec.min);year.max='2025';if(Number(year.value)<spec.min)year.value=String(spec.min);yearValue.value=year.value;yearValue.textContent=year.value;const note=document.getElementById('mapbiomasNote');if(note)note.textContent=product.value==='secondary'?'Regeneração anual: o mapa destaca áreas classificadas como novas no ano escolhido; no enquadramento Brasil, esses pixels podem parecer esparsos.':'Uso e cobertura: mostra as classes do ano escolhido. A camada fica semitransparente para manter os projetos e o mapa de referência visíveis.'};
  product.addEventListener('change',()=>{syncYear();refreshMapbiomasLayer()});
  year.addEventListener('input',()=>{yearValue.value=year.value;yearValue.textContent=year.value});
  year.addEventListener('change',refreshMapbiomasLayer);
