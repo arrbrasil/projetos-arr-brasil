@@ -38,7 +38,7 @@ def load_projects(text: str) -> list[dict]:
     if start < 0:
         raise ValueError("Não encontrei const PROJECTS= em data.js")
     array_start = text.find("[", start + len(marker))
-    array_end = text.find("\\n];", array_start)
+    array_end = text.find("\n];", array_start)
     if array_start < 0 or array_end < 0:
         raise ValueError("Não consegui delimitar o array PROJECTS em data.js")
     return json.loads(text[array_start:array_end + 2])
