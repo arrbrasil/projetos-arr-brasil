@@ -2,35 +2,37 @@
 
 ## Objetivo
 
-Construir um chatbox que responda perguntas em linguagem natural sobre os documentos públicos dos projetos catalogados no Brasil. A busca deve encontrar dados em textos e imagens de documentos, inclusive carimbos em recibos, e apresentar o documento, a página e o link para conferência.
+O branch prepara um chatbox para responder perguntas em linguagem natural sobre documentos públicos dos projetos ARR catalogados no Brasil. A interface inclui opção de limitar a pergunta a um projeto. A resposta deve apresentar o nome do documento, página e link oficial. O piloto inclui texto de PDFs e conteúdo visual, como a data em carimbo de recibo escaneado.
 
 ## Estado desta entrega
 
-Esta etapa prepara o inventário documental auditável; ainda não instala nem publica o chatbox e não afirma que os documentos já foram pesquisados ou lidos. O inventário inicial contém slots marcados como `pesquisa_pendente` e `a_classificar`; um link de registro não conta como documento localizado.
+O chatbox, o Worker e o script de ingestão foram adicionados ao branch de revisão. O chat ainda não está ativo: falta configurar chave e File Search Store gratuitos, apontar `chat-config.js` à URL do Worker e indexar documentos conferidos. Nenhum documento foi enviado ao Gemini.
 
-A matriz foi gerada a partir de `data.js` no branch de preparação. No snapshot consultado, havia 88 registros no catálogo e seis famílias documentais por registro, totalizando 528 slots. O recorte deve ser revisto antes da indexação; as categorias permanecem conforme o cadastro atual.
+O inventário inicial foi gerado a partir de `data.js`. No snapshot consultado havia 88 registros e seis famílias por registro, totalizando 528 slots, todos pendentes de busca/aplicabilidade. Um link cadastral não conta como documento localizado.
 
-## Custo
+## Custo e dados
 
-A meta registrada é R$ 0: sem API paga, sem faturamento habilitado e sem troca automática para um serviço pago quando a cota gratuita acabar. O candidato técnico em avaliação é Gemini API/File Search no nível gratuito. Esse nível pode usar conteúdo enviado para melhorar produtos e possui cotas e restrições. A decisão final depende da revisão desses termos e de confirmar elegibilidade. Se a cota acabar, o chat deve parar e informar que está temporariamente indisponível.
+A meta é R$ 0: sem faturamento ativado nem fallback para serviço pago. A responsável autorizou o nível gratuito do Gemini e aceitou seus termos de dados. O conteúdo enviado no nível gratuito pode ser usado para melhorar produtos do Google; a cota e a disponibilidade dependem da conta. Se a API retornar limite ou indisponibilidade, o chat pausa e apresenta essa condição.
 
-## Arquivos
+## Arquivos de implementação
 
-- `inventario_busca_documental.csv`: matriz inicial projeto × família documental.
-- `../../scripts/gerar_matriz_documental.py`: recria a matriz a partir de `data.js`.
-- `REGISTRO_DECISOES.md`: decisões e portões em aberto.
+- `chat.js`, `chat.css`, `chat-config.js`: interface e URL pública do Worker (não contém chave).
+- `worker/src/index.js`, `worker/wrangler.toml`: endpoint, CORS e segredos do serviço.
+- `scripts/gemini_ingest.py`: cria o store e indexa um documento curado com metadados e hash.
+- `IMPLANTACAO_CHATBOX.md`: instruções de preparação e ativação.
+- `avaliacao_piloto.csv`: casos de referência, incluindo recibo com carimbo.
+- `inventario_busca_documental.csv`: matriz de busca inicial, ainda não preenchida com documentos localizados.
 
-## Estados padronizados
+## Critérios do piloto
 
-`localizado_e_conferido`, `leitura_ou_ocr_parcial`, `link_listado_arquivo_indisponivel`, `pesquisa_pendente`, `nao_publicado_ou_nao_localizado`, `nao_aplicavel`, `copia_divergente`, `bloqueado_login_ou_protecao`.
-
-Use `nao_publicado_ou_nao_localizado` apenas depois de registrar a fonte consultada e a data da busca. “Não localizado” não significa “inexistente”. Antes de alterar o status, registre o título, período/versão e URL do documento quando houver. O arquivo original deve permanecer imutável; hashes e páginas serão preenchidos durante a coleta autorizada.
+Cada resposta factual deve indicar fonte e página. O teste do carimbo deve reproduzir somente a data legível, permitir abertura do original e registrar a conferência humana. Se o modelo não recuperar evidência suficiente, deve informar que não encontrou; se o carimbo estiver ilegível, declarar a incerteza.
 
 ## Próximas etapas
 
-1. Revisar universo e aplicabilidade documental.
-2. Avaliar e registrar a escolha da API gratuita e do backend, incluindo termos, cotas, elegibilidade e política de dados (G2).
-3. Curar piloto com PDFs digitais, PDFs escaneados e um recibo com carimbo; conferir as citações por página e testar quando o agente deve dizer que não consegue ler.
-4. Implementar o chatbox, backend protegido e indexação documental; manter a publicação bloqueada até avaliação e aceite.
+1. Criar chave Gemini de nível gratuito sem faturamento e criar o File Search Store.
+2. Curar e indexar documentos oficiais por projeto, tipo, versão/período; preservar hash e origem.
+3. Configurar o Worker no plano gratuito e apontar `chat-config.js` para ele.
+4. Executar e registrar o piloto de citações, datas/carimbos, lacunas e limites de cota.
+5. Ativar produção somente após revisão do piloto.
 
-A interface pública continua funcionando sem o serviço de IA.
+A implantação não publica automaticamente a nova versão: este trabalho está em branch e pull request para revisão.
