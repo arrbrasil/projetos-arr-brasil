@@ -1,8 +1,8 @@
 let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,DOCUMENT_MARKERS=null,BASE_LAYER=null,BIOMES_LAYER=null,MAP_BASELAYERS={},ACTIVE_PROJECT_ID='',MAPBIOMAS_LAYER=null,MAPBIOMAS_TIMER=null,MAPBIOMAS_SEQUENCE=0,MAPBIOMAS_REQUEST_KEY='';
 const DETAIL_CACHE=new Map();
 const MAPBIOMAS_PRODUCTS={
- coverage:{label:'Uso e cobertura',min:1985,opacity:.22,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage-bypu14',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,91,25,33,31]},
- secondary:{label:'Regeneração anual para vegetação secundária',min:1987,opacity:.78,subthemeKey:'secondary-vegetation-copy-t41ydh_annual-5plvd6',legendKey:'vegetacao-secundaria-2a3042bf-fbb5-40f3-8e67-a9bd9712b87f',pixelValues:[5]}
+ coverage:{label:'Uso e cobertura',min:1985,max:2025,opacity:.22,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage-bypu14',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,91,25,33,31]},
+ secondary:{label:'Regeneração anual para vegetação secundária',min:1987,max:2023,opacity:.78,subthemeKey:'secondary-vegetation-copy-t41ydh_annual-5plvd6',legendKey:'vegetacao-secundaria-2a3042bf-fbb5-40f3-8e67-a9bd9712b87f',pixelValues:[5]}
 };
 const MAP_PROJECTS=()=>PROJECTS;
 function mapEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -115,7 +115,7 @@ async function refreshMapbiomasLayer(){
 function setupMapbiomasControls(){
  const product=document.getElementById('mapbiomasProduct'),year=document.getElementById('mapbiomasYear'),yearValue=document.getElementById('mapbiomasYearValue'),visible=document.getElementById('mapbiomasVisible'),play=document.getElementById('mapbiomasPlay');
  if(!product||!year||!yearValue||!visible||!play)return;
- const syncYear=()=>{const spec=MAPBIOMAS_PRODUCTS[product.value]||MAPBIOMAS_PRODUCTS.coverage;year.min=String(spec.min);year.max='2025';if(Number(year.value)<spec.min)year.value=String(spec.min);yearValue.value=year.value;yearValue.textContent=year.value;const note=document.getElementById('mapbiomasNote');if(note)note.textContent=product.value==='secondary'?'Regeneração anual: destaca as áreas identificadas como vegetação secundária no ano escolhido. Compare os anos e aproxime o zoom; os pixels podem parecer escassos no enquadramento Brasil.':'Uso e cobertura: mostra as classes do ano escolhido. A camada fica semitransparente para manter os projetos e o mapa de referência visíveis.'};
+ const syncYear=()=>{const spec=MAPBIOMAS_PRODUCTS[product.value]||MAPBIOMAS_PRODUCTS.coverage;year.min=String(spec.min);year.max=String(spec.max);if(Number(year.value)<spec.min)year.value=String(spec.min);if(Number(year.value)>spec.max)year.value=String(spec.max);yearValue.value=year.value;yearValue.textContent=year.value;const note=document.getElementById('mapbiomasNote');if(note)note.textContent=product.value==='secondary'?'Regeneração anual (1987–2023): destaca áreas classificadas como vegetação secundária. Compare os anos e aproxime o zoom para observar os pixels.':'Uso e cobertura: mostra as classes do ano escolhido. A camada fica semitransparente para manter os projetos e o mapa de referência visíveis.'};
  product.addEventListener('change',()=>{syncYear();visible.checked=true;refreshMapbiomasLayer()});
  year.addEventListener('input',()=>{yearValue.value=year.value;yearValue.textContent=year.value});
  year.addEventListener('change',refreshMapbiomasLayer);
