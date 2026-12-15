@@ -10,7 +10,27 @@
   const messages = document.getElementById("arrChatMessages");
   const status = document.getElementById("arrChatStatus");
   const projectSelect = document.getElementById("arrChatProject");
-  let previousInteractionId = "";\n  let chatReady = false;
+  const eligibilityPanel = document.getElementById("arrChatEligibility");
+  const chatExperience = document.getElementById("arrChatExperience");
+  const adultCheck = document.getElementById("arrChatAdult");
+  const purposeCheck = document.getElementById("arrChatPurpose");
+  const continueButton = document.getElementById("arrChatContinue");
+  const declineButton = document.getElementById("arrChatDecline");
+  let eligibilityConfirmed = false;
+  try {
+    eligibilityConfirmed = sessionStorage.getItem("arrChatEligibility") === "confirmed";
+  } catch {}
+  let previousInteractionId = "";
+
+  function applyEligibility() {
+    eligibilityPanel.hidden = eligibilityConfirmed;
+    chatExperience.hidden = !eligibilityConfirmed;
+    if (eligibilityConfirmed) checkHealth();
+  }
+
+  function updateEligibilityButton() {
+    continueButton.disabled = !(adultCheck.checked && purposeCheck.checked);
+  }
 
   function addTextMessage(text, role) {
     const article = document.createElement("article");
@@ -100,12 +120,22 @@
     if (event.target === dialog) dialog.close();
   });
   populateProjects();
-  checkHealth();
+  applyEligibility();
+  adultCheck.addEventListener("change", updateEligibilityButton);
+  purposeCheck.addEventListener("change", updateEligibilityButton);
+  continueButton.addEventListener("click", function () {
+    if (!adultCheck.checked || !purposeCheck.checked) return;
+    eligibilityConfirmed = true;
+    try { sessionStorage.setItem("arrChatEligibility", "confirmed"); } catch {}
+    applyEligibility();
+    input.focus();
+  });
+  declineButton.addEventListener("click", function () { dialog.close(); });
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     const question = input.value.trim();
-    if (!question || !endpoint || sendButton.disabled) return;
+    if (!eligibilityConfirmed || !question || !endpoint || sendButton.disabled) return;
     addTextMessage(question, "user");
     input.value = "";
     setBusy(true);
@@ -117,7 +147,9 @@
         body: JSON.stringify({
           question: question,
           projectId: projectSelect.value,
-          previousInteractionId: previousInteractionId
+          previousInteractionId: previousInteractionId,
+          adultConfirmed: true,
+          professionalUseConfirmed: true
         })
       });
       const data = await response.json();
