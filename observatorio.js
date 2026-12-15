@@ -28,7 +28,7 @@
  }
  async function refresh(){
   const checkbox=document.getElementById('layerObservatory');
-  if(!checkbox||!window.ARR_MAP)return;
+  if(!checkbox||typeof ARR_MAP==='undefined'||!ARR_MAP)return;
   if(!checkbox.checked){if(layer){ARR_MAP.removeLayer(layer);layer=null}lastKey='';status().textContent='Camada desligada';return}
   const b=ARR_MAP.getBounds(),key=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(n=>n.toFixed(3)).join(',');
   if(key===lastKey&&layer){if(!ARR_MAP.hasLayer(layer))layer.addTo(ARR_MAP);return}
