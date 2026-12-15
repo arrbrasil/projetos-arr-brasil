@@ -1,0 +1,8 @@
+case_id,scope,question,expected_evidence,required_checks,status,notes
+EV-001,Projeto específico,Qual a data de início do projeto?,Documento de registro ou descrição do projeto,Data exata + nome do documento + página,pendente,
+EV-002,Projeto específico,Quantas remoções foram verificadas no período?,Relatório de verificação/monitoramento,Valor período unidade + fonte + página; distinguir projetado/verificado/emitido,pendente,
+EV-003,Social,Quais benefícios comunitários são reportados e para qual período?,Relatório de monitoramento,Resumir somente evidência + página; distinguir relato do proponente de verificação,pendente,
+EV-004,Visual/OCR,Qual data aparece no carimbo do recibo de listagem da Verra?,Recibo de listagem (PDF/imagem) a selecionar na curadoria,Transcrição literal + arquivo + página; declarar incerteza se ilegível,pendente,
+EV-005,Lacuna,Qual foi o resultado de uma atividade não documentada?,Nenhum documento localizado,Abster-se; informar que não encontrou evidência nos documentos indexados,pendente,
+EV-006,Comparação,Compare os períodos de monitoramento de dois projetos,Relatórios dos dois projetos,Separar projetos/períodos e citar cada um,pendente,
+EV-007,Projeto filtrado,Há data de auditoria para o projeto selecionado?,Documento de validação/verificação,Restringir a resposta ao project_id escolhido; citar página,pendente,
