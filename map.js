@@ -107,7 +107,7 @@ async function refreshMapbiomasLayer(){
   const result=await response.json();if(request!==MAPBIOMAS_SEQUENCE)return;
   if(!result.url)throw new Error('O serviço não retornou os tiles do mapa');
   if(MAPBIOMAS_LAYER)ARR_MAP.removeLayer(MAPBIOMAS_LAYER);
-  MAPBIOMAS_LAYER=L.tileLayer(result.url,{pane:'mapbiomasPane',opacity:.55,maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'MapBiomas Brasil, Coleção 11'});
+  MAPBIOMAS_LAYER=L.tileLayer(result.url,{pane:'mapbiomasPane',opacity:.30,maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'MapBiomas Brasil, Coleção 11'});
   MAPBIOMAS_LAYER.addTo(ARR_MAP);MAPBIOMAS_REQUEST_KEY=key;
   mapbiomasStatus('MapBiomas Brasil · Coleção 11 · '+product.label+' · '+year+(ACTIVE_PROJECT_ID?' · limite do projeto sobreposto':''));
  }catch(error){if(request!==MAPBIOMAS_SEQUENCE)return;mapbiomasStatus('Não foi possível carregar a camada MapBiomas. Tente novamente.');console.error(error)}
