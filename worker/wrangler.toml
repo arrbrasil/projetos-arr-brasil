@@ -1,0 +1,8 @@
+name = "arr-document-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://arrbrasil.github.io"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
