@@ -2,7 +2,7 @@ let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,O
 const DETAIL_CACHE=new Map();
 const MAPBIOMAS_PRODUCTS={
  coverage:{label:'Uso e cobertura',min:1985,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage-bypu14',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,91,25,33,31]},
- secondary:{label:'Vegetação secundária',min:1987,subthemeKey:'secondary-vegetation-copy-t41ydh_annual-5plvd6',legendKey:'vegetacao-secundaria-2a3042bf-fbb5-40f3-8e67-a9bd9712b87f',pixelValues:[5]}
+ secondary:{label:'Regeneração anual para vegetação secundária',min:1987,subthemeKey:'secondary-vegetation-copy-t41ydh_annual-5plvd6',legendKey:'vegetacao-secundaria-2a3042bf-fbb5-40f3-8e67-a9bd9712b87f',pixelValues:[5]}
 };
 const MAP_PROJECTS=()=>PROJECTS;
 function mapEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -107,7 +107,7 @@ async function refreshMapbiomasLayer(){
   const result=await response.json();if(request!==MAPBIOMAS_SEQUENCE)return;
   if(!result.url)throw new Error('O serviço não retornou os tiles do mapa');
   if(MAPBIOMAS_LAYER)ARR_MAP.removeLayer(MAPBIOMAS_LAYER);
-  MAPBIOMAS_LAYER=L.tileLayer(result.url,{pane:'mapbiomasPane',opacity:.72,maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'MapBiomas Brasil, Coleção 11'});
+  MAPBIOMAS_LAYER=L.tileLayer(result.url,{pane:'mapbiomasPane',opacity:.55,maxZoom:19,updateWhenIdle:true,keepBuffer:2,attribution:'MapBiomas Brasil, Coleção 11'});
   MAPBIOMAS_LAYER.addTo(ARR_MAP);MAPBIOMAS_REQUEST_KEY=key;
   mapbiomasStatus('MapBiomas Brasil · Coleção 11 · '+product.label+' · '+year+(ACTIVE_PROJECT_ID?' · limite do projeto sobreposto':''));
  }catch(error){if(request!==MAPBIOMAS_SEQUENCE)return;mapbiomasStatus('Não foi possível carregar a camada MapBiomas. Tente novamente.');console.error(error)}
