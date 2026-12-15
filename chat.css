@@ -26,3 +26,16 @@
 .arr-chat-form button:disabled,.arr-chat-open[disabled]{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.arr-chat-open{right:14px;bottom:14px;padding:13px 15px}.arr-chat-dialog{inset:auto 8px 74px 8px;width:auto;max-height:calc(100dvh - 88px);border-radius:17px}.arr-chat-shell{height:calc(100dvh - 90px);max-height:calc(100dvh - 90px)}.arr-chat-header{padding:15px 14px 10px}.arr-chat-context{padding:9px 12px 0}.arr-chat-messages{padding:12px}.arr-chat-form{padding:10px 11px 12px}}
 @media(prefers-reduced-motion:reduce){.arr-chat-open{transform:none}}
+
+.arr-chat-eligibility{overflow:auto;padding:18px;line-height:1.45;font-size:13px}
+.arr-chat-eligibility p{margin:0 0 12px}
+.arr-chat-eligibility a{color:#176145;text-decoration:underline}
+.arr-chat-eligibility label{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:#274436}
+.arr-chat-eligibility input{margin-top:3px;accent-color:#174c38}
+.arr-chat-eligibility-actions{display:flex;gap:8px;margin-top:18px}
+.arr-chat-eligibility-actions button,.arr-chat-toolbar button{border:1px solid #d7e1da;border-radius:9px;background:white;color:#274436;padding:9px 12px;cursor:pointer}
+.arr-chat-eligibility-actions button:first-child{border:0;background:#174c38;color:#fff}
+.arr-chat-eligibility-actions button:disabled{opacity:.55;cursor:not-allowed}
+.arr-chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px}
+.arr-chat-toolbar .arr-chat-status{margin:0}
+.arr-chat-experience[hidden],[hidden]{display:none!important}
