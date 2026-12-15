@@ -140,7 +140,7 @@ function setupMapControls(){
  const basemap=document.getElementById('mapBasemap');basemap.onchange=()=>{if(BASE_LAYER)ARR_MAP.removeLayer(BASE_LAYER);BASE_LAYER=MAP_BASELAYERS[basemap.value]||MAP_BASELAYERS.street;BASE_LAYER.addTo(ARR_MAP)};
  document.getElementById('layerBiomes').onchange=e=>e.target.checked?BIOMES_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(BIOMES_LAYER);
  document.getElementById('brazilMap').addEventListener('click',event=>{const btn=event.target.closest('[data-project-detail]');if(btn){const p=projectById(btn.dataset.projectDetail);if(p)detail(p)}});
- setupMapbiomasControls();
+ setupMapbiomasControls();\n if(window.setupObservatorioLayerControl)window.setupObservatorioLayerControl();
 }
 function refreshVisibleMap(){if(!ARR_MAP)return;setTimeout(()=>{ARR_MAP.invalidateSize(true);if(!ACTIVE_PROJECT_ID)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15],animate:false})},80)}
 async function initMap(){
