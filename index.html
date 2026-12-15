@@ -44,7 +44,7 @@
         <label id="accountControl" hidden style="display:none"><input type="checkbox" id="account"> Mostrar área de contabilização em vez da área do projeto</label><label><input id="layerBiomes" type="checkbox"> Biomas do Brasil (IBGE)</label>
         <label><input id="layerConfirmed" type="checkbox" checked> Projetos com área/limite informado (marcadores)</label>
         <label><input id="layerOther" type="checkbox" checked> Geometrias sem função confirmada (marcadores)</label>
-        <label><input id="layerDocumentPoints" type="checkbox" checked> Pontos de referência e monitoramento</label>
+        <label><input id="layerDocumentPoints" type="checkbox" checked> Pontos de referência e monitoramento</label>\n        <label><input id="layerObservatory" type="checkbox"> Áreas de restauração reportadas ao Observatório</label>
       </div></div>
       <div class="mapControlGroup mapbiomasControls"><b>MAPBIOMAS · SÉRIE TEMPORAL</b>
         <label>Produto<select id="mapbiomasProduct" aria-label="Produto MapBiomas"><option value="coverage">Uso e cobertura do solo</option><option value="secondary">Vegetação secundária</option></select></label>
@@ -54,7 +54,7 @@
         <small id="mapbiomasStatus" role="status">MapBiomas Brasil · Coleção 11 · 2025</small>
         <details class="mapbiomasLegend"><summary>Legenda da cobertura</summary><div class="mapbiomasLegendItems"><span><i style="--swatch:#1f8d49"></i>Formação florestal</span><span><i style="--swatch:#7dc975"></i>Formação savânica</span><span><i style="--swatch:#d6bc74"></i>Formação campestre</span><span><i style="--swatch:#edde8e"></i>Pastagem</span><span><i style="--swatch:#ffefc3"></i>Mosaico de usos</span><span><i style="--swatch:#54ba20"></i>Vegetação secundária</span></div></details>
       </div>
-      <p class="mapHelp">Os marcadores mostram projetos localizados. Selecione um para ver polígonos: limite/área documentada, polígono histórico ou geometria de função ainda não confirmada.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
+      <div class="mapHelp"><b>Comparação complementar</b><p>Ative a camada para visualizar as áreas públicas do Observatório incorporadas ao Monitor da Recuperação do MapBiomas. Sobreposição geográfica não comprova identidade do projeto nem vínculo com o mercado de carbono.</p><small id="observatoryStatus" role="status">Camada desligada · referência pública consultada em 29/09/2025</small><p><a href="https://observatoriodarestauracao.org.br/app" target="_blank" rel="noreferrer">Observatório ↗</a> · <a href="https://plataforma.recuperacao.mapbiomas.org/" target="_blank" rel="noreferrer">Monitor da Recuperação ↗</a></p></div><p class="mapHelp">Os marcadores mostram projetos localizados. Selecione um para ver polígonos: limite/área documentada, polígono histórico ou geometria de função ainda não confirmada.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
     <div class="mapLegend"><span><i class="legendPoint confirmedPoint"></i> Projeto com área/limite informado</span><span><i class="legendPoint otherPoint"></i> Geometria não confirmada</span><span><i class="legendPoint otherPoint" style="background:#57a773;border-color:#205b3d"></i> Referência pontual</span><p class="mapLegendNote">Ao abrir um projeto, o polígono aparece com sua classificação. Área/limite documentado não significa automaticamente área efetivamente plantada ou restaurada; polígonos históricos e geometrias sem função confirmada são mostrados separadamente.</p><span class="mapSource">Fundos: OpenStreetMap / Esri · Camada temática: MapBiomas Brasil, Coleção 11</span></div>
   </article></div>
 </section>
@@ -78,5 +78,5 @@
 <footer>Elaboração acadêmica: Rafaela Rodrigues da Silva · Registros consultados: Verra, Gold Standard, Isometric, Equitable Earth, SocialCarbon, Cercarbono, American Carbon Registry e CDM/UNFCCC · Dados territoriais complementares: Idesam · Limites de biomas: IBGE.<small>Revisão de validação, verificação e créditos consultada em 13/12/2026; fonte e data aparecem no cartão de cada projeto.</small></footer>
 </main>
 <dialog id="detail"><button class="x">×</button><b id="detailTag"></b><h2 id="detailTitle"></h2><div id="detailGrid"></div><a id="detailLink" target="_blank" rel="noreferrer">Abrir registro original ↗</a></dialog>
-<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=37"></script><script src="dashboard.js?v=3"></script><script src="map.js?v=43"></script>
+<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=37"></script><script src="dashboard.js?v=3"></script><script src="observatorio.js?v=1"></script><script src="map.js?v=44"></script>
 </body></html>
