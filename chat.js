@@ -10,7 +10,7 @@
   const messages = document.getElementById("arrChatMessages");
   const status = document.getElementById("arrChatStatus");
   const projectSelect = document.getElementById("arrChatProject");
-  let previousInteractionId = "";
+  let previousInteractionId = "";\n  let chatReady = false;
 
   function addTextMessage(text, role) {
     const article = document.createElement("article");
