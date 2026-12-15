@@ -1,6 +1,6 @@
 # Implantação do chat documental ARR (cota gratuita)
 
-## Componentes
+## Condição de elegibilidade para publicação pública\n\nOs termos atuais da Gemini API restringem API Clients direcionados a pessoas menores de 18 anos ou provavelmente acessados por elas. Como o WebGIS é público, confirme a compatibilidade do público pretendido antes de disponibilizar o chat. Se não for compatível, não implante este Worker no site público; será necessário selecionar uma arquitetura/provedor com termos adequados. Referência: https://ai.google.dev/gemini-api/terms.\n\n## Componentes
 
 - Front-end estático no GitHub Pages: chatbox e exibição de citações.
 - Cloudflare Worker no plano gratuito: endpoint, CORS e chave protegida.
