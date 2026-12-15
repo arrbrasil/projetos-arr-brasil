@@ -1,8 +1,8 @@
 let ARR_MAP=null,OVERVIEW_DATA=null,SELECTED_LAYER=null,CONFIRMED_MARKERS=null,OTHER_MARKERS=null,DOCUMENT_MARKERS=null,BASE_LAYER=null,BIOMES_LAYER=null,MAP_BASELAYERS={},ACTIVE_PROJECT_ID='',MAPBIOMAS_LAYER=null,MAPBIOMAS_TIMER=null,MAPBIOMAS_SEQUENCE=0,MAPBIOMAS_REQUEST_KEY='';
 const DETAIL_CACHE=new Map();
 const MAPBIOMAS_PRODUCTS={
- coverage:{label:'Uso e cobertura',min:1985,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage_coverage-30m-droufo_mask-9be7bb-uroxhd',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,25,33,31]},
- secondary:{label:'Vegetação secundária',min:1987,subthemeKey:'secondary-vegetation-copy-t41ydh_consolidada-hy4k1a',legendKey:'secondary-vegetation-wqxz3s',pixelValues:[3]}
+ coverage:{label:'Uso e cobertura',min:1985,subthemeKey:'coverage_coverage-30m-droufo',legendKey:'coverage-bypu14',pixelValues:[3,6,4,7,5,49,12,77,11,84,50,32,29,15,39,20,40,62,41,46,47,35,48,9,21,23,24,30,75,91,25,33,31]},
+ secondary:{label:'Vegetação secundária',min:1987,subthemeKey:'secondary-vegetation-copy-t41ydh_annual-5plvd6',legendKey:'vegetacao-secundaria-2a3042bf-fbb5-40f3-8e67-a9bd9712b87f',pixelValues:[5]}
 };
 const MAP_PROJECTS=()=>PROJECTS;
 function mapEsc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -102,7 +102,7 @@ async function refreshMapbiomasLayer(){
  const params=new URLSearchParams({subthemeKey:product.subthemeKey,legendKey:product.legendKey,year:String(year)});
  product.pixelValues.forEach(value=>params.append('pixelValue',String(value)));
  try{
-  const response=await fetch('https://prd.plataforma.mapbiomas.org/api/v1/brazil/maps/map?'+params.toString(),{headers:{'Accept':'application/json','tenant-id':'mapbiomas'},mode:'cors',cache:'no-store'});
+  const response=await fetch('https://plataforma.mapbiomas.org/api/v1/brazil/maps/map?'+params.toString(),{headers:{'Accept':'application/json','tenant-id':'mapbiomas'},mode:'cors',cache:'no-store'});
   if(!response.ok)throw new Error('MapBiomas indisponível ('+response.status+')');
   const result=await response.json();if(request!==MAPBIOMAS_SEQUENCE)return;
   if(!result.url)throw new Error('O serviço não retornou os tiles do mapa');
