@@ -12,7 +12,7 @@ O inventário inicial foi gerado a partir de `data.js`. No snapshot consultado h
 
 ## Custo e dados
 
-A meta é R$ 0: sem faturamento ativado nem fallback para serviço pago. A responsável autorizou o nível gratuito do Gemini e aceitou seus termos de dados. O conteúdo enviado no nível gratuito pode ser usado para melhorar produtos do Google; a cota e a disponibilidade dependem da conta. Se a API retornar limite ou indisponibilidade, o chat pausa e apresenta essa condição.
+A meta é R$ 0: sem faturamento ativado nem fallback para serviço pago. A responsável autorizou o nível gratuito do Gemini e aceitou seus termos de dados. O conteúdo enviado no nível gratuito pode ser usado para melhorar produtos do Google; a cota e a disponibilidade dependem da conta. Se a API retornar limite ou indisponibilidade, o chat pausa e apresenta essa condição. Antes da publicação pública, é necessário confirmar a compatibilidade com a restrição etária dos termos atuais da Gemini API.
 
 ## Arquivos de implementação
 
