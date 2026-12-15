@@ -3,6 +3,7 @@
  const MONITOR='https://plataforma.recuperacao.mapbiomas.org/';
  let layer=null, timer=null, lastKey='', requestId=0;
  const status=()=>document.getElementById('observatoryStatus');
+ const setStatus=text=>{if(status())status().textContent=text;const top=document.getElementById('observatoryStatusTop');if(top)top.textContent='Observatório: '+text;};
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function featuresFrom(payload){
   if(payload?.type==='FeatureCollection'&&Array.isArray(payload.features))return payload.features;
@@ -29,10 +30,10 @@
  async function refresh(){
   const checkbox=document.getElementById('layerObservatory');
   if(!checkbox||typeof ARR_MAP==='undefined'||!ARR_MAP)return;
-  if(!checkbox.checked){if(layer){ARR_MAP.removeLayer(layer);layer=null}lastKey='';status().textContent='Camada desligada';return}
+  if(!checkbox.checked){if(layer){ARR_MAP.removeLayer(layer);layer=null}lastKey='';setStatus('camada desligada · consulte áreas públicas do Observatório pelo controle “Camadas”.');return}
   const b=ARR_MAP.getBounds(),key=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(n=>n.toFixed(3)).join(',');
   if(key===lastKey&&layer){if(!ARR_MAP.hasLayer(layer))layer.addTo(ARR_MAP);return}
-  const id=++requestId;status().textContent='Consultando áreas públicas de restauração neste recorte do mapa…';
+  const id=++requestId;setStatus('consultando áreas públicas do Observatório neste recorte…');
   const query=new URLSearchParams({source:'OR',bbox:key,limit:'500',page:'1'});
   try{
    const response=await fetch(API+'?'+query.toString(),{headers:{Accept:'application/json'},mode:'cors',cache:'no-store'});
@@ -41,10 +42,10 @@
    if(layer)ARR_MAP.removeLayer(layer);
    layer=L.geoJSON({type:'FeatureCollection',features:data},{pane:'selectedProjectPane',style:{color:'#176b48',weight:2,fillColor:'#61c58b',fillOpacity:.28},onEachFeature:(feature,shape)=>shape.bindPopup(popup(feature),{maxWidth:360})});
    layer.addTo(ARR_MAP);lastKey=key;
-   status().textContent=data.length+' área(s) públicas do Observatório encontradas neste recorte · Monitor atualizado em 29/09/2025';
+   setStatus(data.length+' área(s) pública(s) no recorte · Monitor atualizado em 29/09/2025. A sobreposição visual não confirma correspondência de projeto.');
   }catch(error){
    if(id!==requestId)return;
-   status().textContent='A consulta ao serviço público não respondeu. Use os links oficiais para consultar os dados.';
+   setStatus('dados do Observatório indisponíveis agora; consulte o Monitor ou tente mais tarde.');
    console.warn('Camada do Observatório indisponível',error);
   }
  }
