@@ -1,6 +1,12 @@
 # Implantação do chat documental ARR (cota gratuita)
 
-## Condição de elegibilidade para publicação pública\n\nOs termos atuais da Gemini API restringem API Clients direcionados a pessoas menores de 18 anos ou provavelmente acessados por elas. Como o WebGIS é público, confirme a compatibilidade do público pretendido antes de disponibilizar o chat. Se não for compatível, não implante este Worker no site público; será necessário selecionar uma arquitetura/provedor com termos adequados. Referência: https://ai.google.dev/gemini-api/terms.\n\n## Componentes
+## Público e elegibilidade
+
+A plataforma se destina a profissionais, estudantes de graduação e desenvolvedores de projetos ARR. O chat exige confirmação de idade igual ou superior a 18 anos e de finalidade profissional ou acadêmica. Essa confirmação fica apenas na sessão do navegador; o formulário não solicita data de nascimento nem identifica a pessoa. A página do mapa permanece acessível sem usar o chat.
+
+Os termos da Gemini API restringem serviços destinados a menores de 18 anos ou provavelmente acessados por eles e definem o uso como profissional ou empresarial. A confirmação torna explícita a finalidade e o público esperado, mas não é verificação de idade nem garante, por si só, compatibilidade com a condição de “provavelmente acessado”. Antes de publicar, avalie se é razoável esperar uso do chat por menores; se for, escolha um provedor/arquitetura compatível. Consulte os [termos atuais do Gemini API](https://ai.google.dev/gemini-api/terms).
+
+## Componentes
 
 - Front-end estático no GitHub Pages: chatbox e exibição de citações.
 - Cloudflare Worker no plano gratuito: endpoint, CORS e chave protegida.
@@ -19,6 +25,8 @@ O nível gratuito permite uso do conteúdo enviado para melhoria de produtos. A 
 5. Crie um File Search Store com o comando `python scripts/gemini_ingest.py --create-store "ARR Brasil documentos"`; copie o identificador retornado para uso local.
 6. Para cada PDF/imagem conferido, execute `python scripts/gemini_ingest.py --file "<caminho>" --store "fileSearchStores/..." --project-id "<ID>" --title "<título>" --source-url "<URL oficial>" --family "<família>" --period "<versão ou período>"`.
 7. Registre o hash SHA-256 do original no controle documental. O script anexa esse hash e os metadados ao arquivo indexado. A cota gratuita do File Search Store é limitada; confira o tamanho total antes da carga.
+
+A tela informa que o nível gratuito pode usar perguntas, documentos enviados e respostas para melhorar produtos e que não se devem incluir informações pessoais, sensíveis ou confidenciais.
 
 ## Preparar o Worker
 
