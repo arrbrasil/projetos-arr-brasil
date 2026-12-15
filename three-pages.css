@@ -3,8 +3,8 @@
 .appPage[hidden]{display:none!important}
 .pageNav a[aria-current=page]{background:#e9f3e6;color:#17643f}
 .mapPageGrid{
- display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);
- gap:14px;height:calc(100dvh - 160px);min-height:540px;max-height:900px
+ display:grid;grid-template-columns:minmax(220px,20vw) minmax(0,1fr);
+ gap:12px;height:calc(80vh + 165px);min-height:0;max-height:none
 }
 .mapPageGrid>.dashboardSidebar{
  position:relative;top:auto;height:100%;max-height:100%;min-height:0;
@@ -65,7 +65,7 @@
 .dataPage .dashboardMore[open]>.charts,.dataPage .dashboardMore[open]>.socialPanel{margin:10px}
 .dataPage #fontes{padding:15px 18px;border-radius:13px}
 @media(max-width:1040px){
- .mapPageGrid{grid-template-columns:minmax(235px,290px) minmax(0,1fr);gap:10px}
+ .mapPageGrid{grid-template-columns:minmax(200px,20vw) minmax(0,1fr);gap:10px}
  .dashboardPage .dashboardTop{align-items:flex-start;flex-direction:column}
  .dashboardPage .headerStats{width:100%}
 }
