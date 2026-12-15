@@ -5,7 +5,7 @@
 <title>Projetos ARR de carbono no Brasil</title>
 <meta name="description" content="Catálogo e mapa interativo de projetos de florestamento, reflorestamento e revegetação vinculados a padrões e registros de carbono no Brasil.">
 <link rel="stylesheet" href="style.css?v=24"><link rel="stylesheet" href="tabs.css?v=21"><link rel="stylesheet" href="drill.css?v=19"><link rel="stylesheet" href="leaflet.css?v=20"><link rel="stylesheet" href="map.css?v=35"><link rel="stylesheet" href="hint.css?v=19">
-<style>#observatoryStatusTop{display:inline-block;margin-top:4px;color:#66786e;font-size:11px;line-height:1.35}.filterPanel[open]+#drillChip+.clickHint{margin-top:10px}
+<style>.filterPanel[open]+#drillChip+.clickHint{margin-top:10px}
 .filters select{min-width:0;width:100%}.filters label{min-width:0}
 @media(min-width:960px){.filterPanel .filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .evidence{grid-column:1/-1;padding:15px;background:#eef6f2;border-radius:10px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
@@ -35,8 +35,8 @@
 <details class="multiFilter" id="geo" data-field="geo"><summary><span>Geometria</span><small>Todos</small></summary><div class="multiOptions"></div></details>
 <details class="multiFilter" id="ods" data-field="ods"><summary><span>ODS</span><small>Todos</small></summary><div class="multiOptions"></div></details>
 <details class="multiFilter" id="evidence" data-field="evidence"><summary><span>Fonte dos ODS</span><small>Todos</small></summary><div class="multiOptions"></div></details></details>
-</section></details><button type="button" id="clear">Limpar filtros</button></div><div id="drillChip" class="drillChip" hidden></div></aside><article class="panel mapPanel"><div class="panelTitle mapHeading"><div><b>EXPLORAÇÃO TERRITORIAL</b><h2>Localização dos projetos ARR</h2><p><span id="coverage"></span><br><small id="observatoryStatusTop" role="status">Observatório: camada opcional no menu “Camadas”.</small></p></div><small id="mapStatusTop">Brasil</small></div>
-    <div class="mapWorkspace"><div class="mapCanvas"><div id="brazilMap" class="brazilMap" aria-label="Mapa interativo dos projetos ARR no Brasil"></div><details class="mapTools"><summary><span>Camadas</span><small>Mapa base · MapBiomas</small></summary><aside class="mapSidebar"><button id="closeMapTools" type="button" class="mapToolsClose">Fechar painel de camadas ×</button>
+</section></details><button type="button" id="clear">Limpar filtros</button></div><div id="drillChip" class="drillChip" hidden></div></aside><article class="panel mapPanel"><div class="panelTitle mapHeading"><div><b>EXPLORAÇÃO TERRITORIAL</b><h2>Localização dos projetos ARR</h2><p><span id="coverage"></span></p></div><small id="mapStatusTop">Brasil</small></div>
+    <div class="mapWorkspace"><div class="mapCanvas"><div id="brazilMap" class="brazilMap" aria-label="Mapa interativo dos projetos ARR no Brasil"></div><details class="mapTools"><summary><span>Camadas</span></summary><aside class="mapSidebar"><button id="closeMapTools" type="button" class="mapToolsClose">Fechar painel de camadas ×</button>
       <label>Projeto com localização disponível<select id="mapProjectSearch"><option>Carregando projetos…</option></select></label>
       <button id="mapClearSelection" type="button">Voltar à visão do Brasil</button>
       <div class="mapControlGroup"><b>MAPA BASE</b><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
@@ -45,7 +45,7 @@
         <label><input id="layerConfirmed" type="checkbox" checked> Projetos com área/limite informado (marcadores)</label>
         <label><input id="layerOther" type="checkbox" checked> Geometrias sem função confirmada (marcadores)</label>
         <label><input id="layerDocumentPoints" type="checkbox" checked> Pontos de referência e monitoramento</label>
-        <label><input id="layerObservatory" type="checkbox"> Áreas públicas do Observatório (Monitor MapBiomas)</label>
+        
       </div></div>
       <div class="mapControlGroup mapbiomasControls"><b>MAPBIOMAS · SÉRIE TEMPORAL</b>
         <label>Produto<select id="mapbiomasProduct" aria-label="Produto MapBiomas"><option value="coverage">Uso e cobertura do solo</option><option value="secondary">Regeneração anual da vegetação secundária</option></select></label>
@@ -55,7 +55,7 @@
         <small id="mapbiomasStatus" role="status">MapBiomas Brasil · Coleção 11 · 2025</small><small id="mapbiomasNote" class="mapbiomasNote">Uso e cobertura mostra as classes do ano selecionado. A regeneração anual marca apenas as áreas identificadas como novas naquele ano.</small>
         <details class="mapbiomasLegend"><summary>Legenda da cobertura</summary><div class="mapbiomasLegendItems"><span><i style="--swatch:#1f8d49"></i>Formação florestal</span><span><i style="--swatch:#7dc975"></i>Formação savânica</span><span><i style="--swatch:#d6bc74"></i>Formação campestre</span><span><i style="--swatch:#edde8e"></i>Pastagem</span><span><i style="--swatch:#ffefc3"></i>Mosaico de usos</span><span><i style="--swatch:#54ba20"></i>Vegetação secundária</span></div></details>
       </div>
-      <div class="mapHelp"><b>Comparação complementar</b><p>Ative a camada para visualizar as áreas públicas do Observatório incorporadas ao Monitor da Recuperação do MapBiomas. Sobreposição geográfica não comprova identidade do projeto nem vínculo com o mercado de carbono.</p><small id="observatoryStatus" role="status">Camada desligada · áreas públicas integradas ao Monitor em 29/09/2025</small><p><a href="https://observatoriodarestauracao.org.br/app" target="_blank" rel="noreferrer">Observatório ↗</a> · <a href="https://plataforma.recuperacao.mapbiomas.org/" target="_blank" rel="noreferrer">Monitor da Recuperação ↗</a></p></div><p class="mapHelp">Os marcadores mostram projetos localizados. Selecione um para ver polígonos: limite/área documentada, polígono histórico ou geometria de função ainda não confirmada.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
+      <p class="mapHelp">Os marcadores mostram projetos localizados. Selecione um para ver polígonos: limite/área documentada, polígono histórico ou geometria de função ainda não confirmada.</p></aside></details><div id="mapStatus" class="mapStatus">Preparando mapa…</div></div></div>
     <div class="mapLegend"><span><i class="legendPoint confirmedPoint"></i> Projeto com área/limite informado</span><span><i class="legendPoint otherPoint"></i> Geometria não confirmada</span><span><i class="legendPoint otherPoint" style="background:#57a773;border-color:#205b3d"></i> Referência pontual</span><p class="mapLegendNote">Ao abrir um projeto, o polígono aparece com sua classificação. Área/limite documentado não significa automaticamente área efetivamente plantada ou restaurada; polígonos históricos e geometrias sem função confirmada são mostrados separadamente.</p><span class="mapSource">Fundos: OpenStreetMap / Esri · Camada temática: MapBiomas Brasil, Coleção 11</span></div>
   </article></div>
 </section>
@@ -79,5 +79,5 @@
 <footer>Elaboração acadêmica: Rafaela Rodrigues da Silva · Registros consultados: Verra, Gold Standard, Isometric, Equitable Earth, SocialCarbon, Cercarbono, American Carbon Registry e CDM/UNFCCC · Dados territoriais complementares: Idesam · Limites de biomas: IBGE.<small>Revisão de validação, verificação e créditos consultada em 13/12/2026; fonte e data aparecem no cartão de cada projeto.</small></footer>
 </main>
 <dialog id="detail"><button class="x">×</button><b id="detailTag"></b><h2 id="detailTitle"></h2><div id="detailGrid"></div><a id="detailLink" target="_blank" rel="noreferrer">Abrir registro original ↗</a></dialog>
-<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=37"></script><script src="dashboard.js?v=3"></script><script src="observatorio.js?v=2"></script><script src="map.js?v=51"></script>
+<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=37"></script><script src="dashboard.js?v=3"></script><script src="map.js?v=51"></script>
 </body></html>
