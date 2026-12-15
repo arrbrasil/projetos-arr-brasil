@@ -92,6 +92,9 @@ export default {
     if (projectId && !/^[A-Za-z0-9_-]{1,40}$/.test(projectId)) {
       return json({ error: "invalid_project", message: "Projeto inválido." }, 400, cors);
     }
+    if (body.adultConfirmed !== true || body.professionalUseConfirmed !== true) {
+      return json({ error: "eligibility_required", message: "Confirme o acesso 18+ e o uso profissional ou acadêmico antes de consultar o acervo." }, 403, cors);
+    }
     const previousId = String(body.previousInteractionId || "").trim();
     if (previousId && !/^[A-Za-z0-9_-]{1,200}$/.test(previousId)) {
       return json({ error: "invalid_conversation", message: "Conversa inválida." }, 400, cors);
