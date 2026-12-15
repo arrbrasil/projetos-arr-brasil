@@ -141,6 +141,7 @@ function setupMapControls(){
  document.getElementById('layerBiomes').onchange=e=>e.target.checked?BIOMES_LAYER.addTo(ARR_MAP):ARR_MAP.removeLayer(BIOMES_LAYER);
  document.getElementById('brazilMap').addEventListener('click',event=>{const btn=event.target.closest('[data-project-detail]');if(btn){const p=projectById(btn.dataset.projectDetail);if(p)detail(p)}});
  setupMapbiomasControls();
+ const mapTools=document.querySelector('.mapTools');document.getElementById('closeMapTools')?.addEventListener('click',()=>{if(mapTools)mapTools.open=false});document.getElementById('brazilMap').addEventListener('click',()=>{if(mapTools?.open)mapTools.open=false});
  if(window.setupObservatorioLayerControl)window.setupObservatorioLayerControl();
 }
 function refreshVisibleMap(){if(!ARR_MAP)return;setTimeout(()=>{ARR_MAP.invalidateSize(true);if(!ACTIVE_PROJECT_ID)ARR_MAP.fitBounds([[-34.2,-74.2],[5.5,-34.2]],{padding:[15,15],animate:false})},80)}
