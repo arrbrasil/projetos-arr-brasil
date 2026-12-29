@@ -89,3 +89,38 @@
 }
 
 .mapTools .mapToolsClose{width:100%;margin:0 0 10px;padding:7px 10px;border:1px solid #dce9e1;border-radius:8px;background:#f2f7f3;color:#195b3e;font-size:11px;font-weight:700;text-align:center;cursor:pointer}.mapTools .mapToolsClose:hover{background:#e6f2e9}
+
+/* Navegação contínua e ficha de projeto não modal */
+.pageNav{position:sticky;top:0;z-index:1001;flex-wrap:wrap;overflow:visible}
+.navigationContext{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 12px;padding:10px 14px;background:#fff;border:1px solid #dce9e1;border-radius:12px;color:#315d4c;font-size:14px}
+.contextStatus{display:flex;flex-direction:column;gap:7px;min-width:0}
+.contextActions,.mapQuickActions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.navigationContext button,.mapQuickActions button{min-height:38px;padding:7px 12px;border:1px solid #cbded1;border-radius:8px;background:#fff;color:#17643f;font-size:13px;font-weight:650;cursor:pointer}
+.navigationContext button:hover,.mapQuickActions button:not(:disabled):hover{background:#e9f3e6}
+.navigationContext [hidden],#detail [hidden]{display:none!important}
+.navigationContext .drillChip{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0;padding:0;border:0;background:transparent;font-size:13px}
+.navigationContext .drillChip button{margin:0;min-height:34px;padding:5px 9px;background:#edf5ee}
+#projetos,#metodologias,#panorama,#fontes,.dashboardSidebar{scroll-margin-top:75px}
+.mapQuickControls{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;padding:0 0 10px}
+.mapProjectPicker{display:flex;flex:1 1 220px;min-width:0;flex-direction:column;gap:4px;font-size:13px;font-weight:650;color:#315d4c}
+.mapProjectPicker select{width:100%;min-height:38px;padding:6px 10px;border:1px solid #cbded1;border-radius:8px;background:#fff;color:#17382e;font:inherit}
+.mapQuickActions button:disabled{opacity:.5;cursor:default}
+.mapQuickActions #mapFitBrazil{background:#e9f3e6}
+.mapStatus{pointer-events:none;max-width:calc(100% - 66px)}
+.mapTools .mapSidebar{max-height:min(60vh,calc(100% - 48px));overscroll-behavior:contain}
+.mapTools[open]{max-height:calc(100% - 20px);display:flex;flex-direction:column}
+.mapTools[open] .mapSidebar{min-height:0;max-height:none;overflow:auto}
+.projectRowLink{display:inline;text-align:left;padding:0;border:0;background:transparent;color:#17643f;font:inherit;font-weight:700;cursor:pointer;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+tbody tr:hover{background:#f0f7f2}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #247a50;outline-offset:2px}
+dialog#detail[open]{z-index:1100;display:flex;flex-direction:column;position:fixed;inset:12px 12px 12px auto;margin:0;padding:0;width:min(460px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);max-width:none;border:1px solid #dce9e1;border-radius:15px;overflow:hidden;box-shadow:0 8px 45px #0a21194d;background:#fff}
+dialog#detail[open] .detailHeader{display:flex;flex:none;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:9px;padding:12px 16px;border-bottom:1px solid #dce9e1;background:#f4f9f4}
+#detail .detailHeader #detailTag{padding:0;font-weight:700;font-size:12px;order:-1}
+#detail .detailHeader .x{position:static;flex:none;padding:9px 12px;border:1px solid #bed8c8;border-radius:8px;background:#fff;color:#17643f;font:650 14px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#detail .detailHeader .x:hover{background:#e8f3e9}
+#detail .detailContent{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:13px 18px 20px}
+#detailTitle{margin:2px 0 18px;font-size:24px;overflow-wrap:anywhere}
+#detail .detailFooter{flex:none;padding:10px 16px;background:#fff;border-top:1px solid #dce9e1}
+#detailLink{position:static;margin:0;box-shadow:none;font-size:14px}
+@media(max-width:760px){.pageNav{position:sticky}.navigationContext{flex-wrap:wrap}.contextActions{width:100%}.mapQuickControls{align-items:stretch}.mapQuickActions{width:100%}.mapPageGrid .mapPanel{height:max(72vh,560px)}.mapProjectPicker{flex-basis:100%}dialog#detail[open]{inset:auto 8px 8px;width:calc(100vw - 16px);height: min(72dvh,650px);max-height:calc(100dvh - 16px)}}
+@media(max-width:420px){.mapQuickActions button{padding:7px 9px;font-size:12px}.navigationContext{padding:9px}.pageNav{gap:2px}.pageNav a{padding:8px 9px;font-size:12px}}
