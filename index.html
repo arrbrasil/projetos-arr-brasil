@@ -17,10 +17,11 @@
 
 
 .mapbiomasControls{padding:12px;background:#f6faf7;border:1px solid #dce9e1;border-radius:10px}.mapbiomasControls>b{display:block;color:#185b48;font-size:11px;letter-spacing:.05em;margin-bottom:12px}.mapSidebar .mapbiomasControls label{margin:10px 0;font-size:12px}.mapSidebar .mapbiomasControls select{margin-top:5px;padding:8px}.mapbiomasYearLabel{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}.mapbiomasYearLabel output{font-size:18px;color:#185b48;font-weight:750}.mapbiomasYearLabel input{grid-column:1/-1;width:100%;accent-color:#21825e}.mapSidebar .mapbiomasControls .mapbiomasVisible{display:flex;align-items:center;gap:8px;margin:8px 0}.mapbiomasVisible input{accent-color:#21825e}.mapSidebar .mapbiomasControls button{padding:8px;font-size:12px}.mapbiomasControls>small{display:block;color:#63766c;font-size:11px;line-height:1.4;margin-top:8px}.mapbiomasControls>.mapbiomasNote{padding-top:8px;border-top:1px solid #dce9e1}.mapbiomasLegend{margin-top:10px}.mapbiomasLegend summary{cursor:pointer;color:#315d4c;font-size:12px;font-weight:700}.mapbiomasLegendItems{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:8px}.mapbiomasLegendItems span{display:flex;align-items:center;gap:6px;font-size:10px;color:#496257}.mapbiomasLegendItems i{display:inline-block;width:12px;height:12px;background:var(--swatch);border:1px solid #ffffff;border-radius:2px;flex:none}
-</style><link rel="stylesheet" href="theme.css?v=10"><link rel="stylesheet" href="observatorio-inspired.css?v=1"><link rel="stylesheet" href="three-pages.css?v=5"></head>
+</style><link rel="stylesheet" href="theme.css?v=10"><link rel="stylesheet" href="observatorio-inspired.css?v=1"><link rel="stylesheet" href="three-pages.css?v=6"></head>
 <body><main>
 <header class="siteHeader"><div class="brand"><b>BRASIL · ARR · MERCADO DE CARBONO</b><h1>Projetos ARR no Brasil</h1><p>Explore projetos de florestamento, reflorestamento e revegetação registrados em diferentes padrões de carbono.</p></div></header>
 <nav class="pageNav" aria-label="Navegação principal"><a href="#mapa" data-app-page="mapa" aria-current="page">Mapa e filtros</a><a href="#painel" data-app-page="painel">Panorama geral</a><a href="#dados" data-app-page="dados">Projetos e dados</a></nav>
+<section class="navigationContext" aria-label="Recorte atual"><div class="contextStatus"><strong id="filterContext" role="status">Carregando projetos…</strong><div id="drillChip" class="drillChip" hidden></div></div><div class="contextActions"><button type="button" id="editFilters">Editar filtros</button><button type="button" id="clearContext" hidden>Limpar todos</button></div></section>
 <div class="exploreWorkspace appPages">
 <section id="mapa" class="appPage mapPage">
 <div class="mapPageGrid"><aside class="dashboardSidebar" aria-label="Filtros do mapa"><div class="dashboardSidebarTitle"><b>CONTROLES</b><h2>Filtros</h2><p>Combine critérios para restringir os projetos.</p></div><div class="filterTools"><details class="filterPanel"><summary><span>Filtros interativos</span><small id="filterSummary">88 projetos · sem filtros aplicados</small></summary><section class="filters" aria-label="Filtros dos projetos">
@@ -35,19 +36,18 @@
 <details class="multiFilter" id="geo" data-field="geo"><summary><span>Geometria</span><small>Todos</small></summary><div class="multiOptions"></div></details>
 <details class="multiFilter" id="ods" data-field="ods"><summary><span>ODS</span><small>Todos</small></summary><div class="multiOptions"></div></details>
 <details class="multiFilter" id="evidence" data-field="evidence"><summary><span>Fonte dos ODS</span><small>Todos</small></summary><div class="multiOptions"></div></details></details>
-</section></details><button type="button" id="clear">Limpar filtros</button></div><div id="drillChip" class="drillChip" hidden></div></aside><article class="panel mapPanel"><div class="panelTitle mapHeading"><div><b>EXPLORAÇÃO TERRITORIAL</b><h2>Localização dos projetos ARR</h2><p><span id="coverage"></span></p></div><small id="mapStatusTop">Brasil</small></div>
+</section></details><button type="button" id="clear">Limpar filtros</button></div></aside><article class="panel mapPanel"><div class="panelTitle mapHeading"><div><b>EXPLORAÇÃO TERRITORIAL</b><h2>Localização dos projetos ARR</h2><p><span id="coverage"></span></p></div><small id="mapStatusTop">Brasil</small></div>
+    <div class="mapQuickControls" aria-label="Navegação do mapa"><label class="mapProjectPicker">Localizar projeto<select id="mapProjectSearch"><option value="">Carregando projetos…</option></select></label><div class="mapQuickActions"><button type="button" id="mapOpenDetail" disabled>Ver ficha</button><button type="button" id="mapClearSelection" disabled>Voltar à visão anterior</button><button type="button" id="mapFitBrazil">Visão Brasil</button></div></div>
     <div class="mapWorkspace"><div class="mapCanvas"><div id="brazilMap" class="brazilMap" aria-label="Mapa interativo dos projetos ARR no Brasil"></div><details class="mapTools"><summary><span>Camadas</span></summary><aside class="mapSidebar"><button id="closeMapTools" type="button" class="mapToolsClose">Fechar painel de camadas ×</button>
-      <label>Projeto com localização disponível<select id="mapProjectSearch"><option>Carregando projetos…</option></select></label>
-      <button id="mapClearSelection" type="button">Voltar à visão do Brasil</button>
-      <div class="mapControlGroup"><b>MAPA BASE</b><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
-      <div class="mapControlGroup"><b>CAMADAS TEMÁTICAS</b><div class="layerList">
+      <div class="mapControlGroup"><label class="mapSelectLabel"><select id="mapBasemap" aria-label="Mapa de fundo"><option value="street">Mapa claro</option><option value="relief">Relevo sombreado</option><option value="imagery">Imagem de satélite (RGB)</option></select></label></div>
+      <div class="mapControlGroup"><div class="layerList">
         <label id="accountControl" hidden style="display:none"><input type="checkbox" id="account"> Mostrar área de contabilização em vez da área do projeto</label><label><input id="layerBiomes" type="checkbox"> Biomas do Brasil (IBGE)</label>
         <label><input id="layerConfirmed" type="checkbox" checked> Projetos com área/limite informado (marcadores)</label>
         <label><input id="layerOther" type="checkbox" checked> Geometrias sem função confirmada (marcadores)</label>
         <label><input id="layerDocumentPoints" type="checkbox" checked> Pontos de referência e monitoramento</label>
         
       </div></div>
-      <div class="mapControlGroup mapbiomasControls"><b>MAPBIOMAS · SÉRIE TEMPORAL</b>
+      <div class="mapControlGroup mapbiomasControls"><b>Série temporal</b>
         <label>Produto<select id="mapbiomasProduct" aria-label="Produto MapBiomas"><option value="coverage">Uso e cobertura do solo</option><option value="secondary">Regeneração anual da vegetação secundária</option></select></label>
         <label class="mapbiomasYearLabel">Ano <output id="mapbiomasYearValue" for="mapbiomasYear">2025</output><input id="mapbiomasYear" type="range" min="1985" max="2025" value="2025" step="1" aria-label="Ano da camada MapBiomas"></label>
         <label class="mapbiomasVisible"><input id="mapbiomasVisible" type="checkbox"> Mostrar camada no mapa</label>
@@ -78,6 +78,6 @@
 
 <footer>Elaboração acadêmica: Rafaela Rodrigues da Silva · Registros consultados: Verra, Gold Standard, Isometric, Equitable Earth, SocialCarbon, Cercarbono, American Carbon Registry e CDM/UNFCCC · Dados territoriais complementares: Idesam · Limites de biomas: IBGE.<small>Revisão de validação, verificação e créditos consultada em 13/12/2026; fonte e data aparecem no cartão de cada projeto.</small></footer>
 </main>
-<dialog id="detail"><button class="x">×</button><b id="detailTag"></b><h2 id="detailTitle"></h2><div id="detailGrid"></div><a id="detailLink" target="_blank" rel="noreferrer">Abrir registro original ↗</a></dialog>
-<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=37"></script><script src="dashboard.js?v=3"></script><script src="map.js?v=54"></script>
+<dialog id="detail" aria-labelledby="detailTitle" aria-modal="false"><header class="detailHeader"><button type="button" class="x" id="closeDetail" aria-label="Fechar ficha e voltar">× Fechar ficha</button><b id="detailTag"></b></header><div class="detailContent"><h2 id="detailTitle"></h2><div id="detailGrid"></div></div><footer class="detailFooter"><a id="detailLink" target="_blank" rel="noopener noreferrer">Abrir registro original ↗</a></footer></dialog>
+<script src="leaflet.js?v=20"></script><script src="data.js?v=25"></script><script src="evidence.js?v=2"></script><script src="social.js?v=5"></script><script src="app.js?v=38"></script><script src="dashboard.js?v=4"></script><script src="map.js?v=55"></script>
 </body></html>
